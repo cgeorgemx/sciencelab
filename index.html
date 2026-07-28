@@ -1,0 +1,3648 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SciLab: Education Calls & Awards</title>
+
+  <!-- Exportación a Excel -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --panel2: #f8fafc;
+      --ink: #0f172a;
+      --muted: #526174;
+      --line: #d8e2f0;
+      --accent: #0f62fe;
+      --accent2: #1e40af;
+      --ok: #047857;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --shadow: 0 18px 48px rgba(15,23,42,.10);
+      --headerA: #06152f;
+      --headerB: #1d4ed8;
+      --chip: #eef5ff;
+      --chipInk: #1e3a8a;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #070d19;
+      --panel: #111827;
+      --panel2: #0f172a;
+      --ink: #e5edf8;
+      --muted: #9aa8bb;
+      --line: #253244;
+      --accent: #60a5fa;
+      --accent2: #93c5fd;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #fb7185;
+      --shadow: 0 20px 52px rgba(0,0,0,.34);
+      --headerA: #020617;
+      --headerB: #172554;
+      --chip: #152033;
+      --chipInk: #bfdbfe;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.45 Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    a { color: var(--accent); }
+
+    .wrap {
+      max-width: 1560px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--headerA), var(--headerB));
+      color: #fff;
+      padding: 28px 24px 24px;
+    }
+
+    .top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: start;
+    }
+
+    h1 {
+      margin: 0 0 7px;
+      font-size: 32px;
+      letter-spacing: -.03em;
+      line-height: 1.12;
+    }
+
+    .desc {
+      max-width: 1120px;
+      color: rgba(255,255,255,.86);
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .byline {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      color: rgba(255,255,255,.92);
+    }
+
+    .contactLine {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      color: rgba(255,255,255,.90);
+      font-size: 14px;
+    }
+
+    .mailBtn {
+      padding: 8px 11px;
+    }
+
+    .miniBtn,
+    .themeBtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px;
+      padding: 9px 12px;
+      background: rgba(255,255,255,.08);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    main { padding: 18px 22px 36px; }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .chooser {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .choice {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--panel);
+      padding: 22px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: .2s transform, .2s border-color;
+    }
+
+    .choice:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .choice.active {
+      border-color: var(--accent);
+      outline: 3px solid rgba(96,165,250,.18);
+    }
+
+    .choice h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+
+    .choice p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(4,1fr) auto;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    input,
+    select,
+    button {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      background: var(--panel2);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .secondary {
+      font-weight: 900;
+      color: var(--accent);
+      background: transparent;
+      border-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .sectionTop {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .sectionTitle {
+      font-weight: 900;
+      font-size: 18px;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .cardsGrid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .callCard {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-height: 370px;
+    }
+
+    .callCard::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: var(--accent);
+      opacity: .9;
+    }
+
+    .callCard.urgent {
+      animation: pulse 1.1s infinite alternate;
+    }
+
+    .callCard.urgent::before {
+      background: var(--danger);
+    }
+
+    .callCard.soon::before {
+      background: var(--warn);
+    }
+
+    .callCard.closedCall::before {
+      background: var(--muted);
+    }
+
+    @keyframes pulse {
+      from { box-shadow: var(--shadow); }
+      to { box-shadow: 0 0 0 3px rgba(251,113,133,.18), var(--shadow); }
+    }
+
+    .cardBadgeRow {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 900;
+      border: 1px solid var(--line);
+      background: var(--panel2);
+      color: var(--muted);
+    }
+
+    .deadlineBadge {
+      color: #fff;
+      border: 0;
+      background: var(--ok);
+    }
+
+    .deadlineBadge.warn { background: var(--warn); }
+    .deadlineBadge.danger { background: var(--danger); }
+    .deadlineBadge.closed { background: var(--muted); }
+
+    .cardTitle {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.32;
+      font-weight: 950;
+      text-align: left;
+    }
+
+    .entity {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .entity a {
+      text-decoration: none;
+      color: var(--muted);
+    }
+
+    .infoList {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .infoItem {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 6px;
+      align-items: start;
+      color: var(--ink);
+    }
+
+    .infoItem b {
+      font-weight: 900;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--chip);
+      border: 1px solid var(--line);
+      color: var(--chipInk);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-weight: 900;
+      font-size: 11px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .q1 { background: rgba(16,185,129,.15); color: #047857; }
+    .q2 { background: rgba(245,158,11,.18); color: #92400e; }
+    .q3 { background: rgba(59,130,246,.16); color: #1d4ed8; }
+    .q4 { background: rgba(248,113,113,.16); color: #991b1b; }
+    .na { background: rgba(148,163,184,.18); color: var(--muted); }
+
+    .cardFooter {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .linkBtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 950;
+      white-space: nowrap;
+      transition: .15s transform, .15s opacity;
+      width: auto;
+      min-width: auto;
+    }
+
+    .entityBtn {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .linkBtn:hover {
+      transform: translateY(-1px);
+      opacity: .92;
+    }
+
+    .emptyState {
+      border: 1px dashed var(--line);
+      border-radius: 18px;
+      padding: 26px;
+      color: var(--muted);
+      text-align: center;
+      grid-column: 1 / -1;
+      background: var(--panel2);
+    }
+
+    .hidden { display: none !important; }
+
+    footer {
+      text-align: right;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    .small {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media(max-width:1200px) {
+      .cardsGrid { grid-template-columns: repeat(2, minmax(260px, 1fr)); }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media(max-width:800px) {
+      .top,
+      .chooser,
+      .toolbar,
+      .cardsGrid {
+        grid-template-columns: 1fr;
+      }
+
+      main { padding: 14px; }
+
+      .top > div:last-child { justify-self: start; }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap top">
+    <div>
+      <h1>Education Calls & Awards Dashboard</h1>
+      <p class="desc">
+        Dashboard para rastrear convocatorias internacionales de congresos, revistas y premios relacionados con educación, innovación educativa, educación abierta, inteligencia artificial, pedagogías emergentes, diseño instruccional, analítica del aprendizaje y tecnologías educativas. Incluye congresos con proceedings orientados a Scopus o IEEE Xplore, revistas Scopus Q1–Q4 y premios de organismos como QS, Open Education Global, UNESCO, WISE y Bett.
+      </p>
+      <div class="byline">
+        by Carlos Enrique George-Reyes
+        <a class="miniBtn" id="orcid" href="https://orcid.org/0000-0002-2529-9155" target="_blank" rel="noopener">ORCID</a>
+        <a class="miniBtn" id="linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="contactLine">
+        <span>¿Necesitas ayuda para publicar una ponencia o artículo? ¡Envíame un correo!</span>
+        <a class="miniBtn mailBtn" id="emailBtn" href="mailto:cegeorger@ube.edu.ec?subject=Asesoría%20para%20publicar%20ponencia%20o%20artículo">Enviar correo</a>
+      </div>
+    </div>
+    <div>
+      <button class="themeBtn" id="themeToggle">🌙 Fondo oscuro</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="initialChooser" class="chooser">
+    <div class="choice" data-type="conference">
+      <h2>Congresos</h2>
+      <p>Calls de congresos de educación, e-learning y tecnología educativa, incluidos eventos financiados o técnicamente copatrocinados por IEEE y proceedings vinculados a IEEE Xplore o Scopus.</p>
+    </div>
+
+    <div class="choice" data-type="journal">
+      <h2>Revistas</h2>
+      <p>Calls activos y revistas Scopus Q1–Q4 que reciben manuscritos en líneas de educación e innovación educativa.</p>
+    </div>
+
+    <div class="choice" data-type="award">
+      <h2>Premios</h2>
+      <p>Convocatorias internacionales que reconocen proyectos, prácticas, recursos, docentes e innovaciones educativas.</p>
+    </div>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="panel">
+      <div class="sectionTop">
+        <div>
+          <div class="sectionTitle" id="dashboardTitle">Calls</div>
+          <div class="note" id="dashboardNote">Seleccione filtros para refinar las oportunidades.</div>
+        </div>
+        <button class="primary" id="resetFilters" style="max-width:180px">Restablecer</button>
+      </div>
+
+      <div class="toolbar">
+        <input id="q" placeholder="Buscar por nombre, call, tema, indexación..." />
+
+        <select id="costFilter">
+          <option value="">Costo</option>
+        </select>
+
+        <select id="quartileFilter">
+          <option value="">Cuartil</option>
+        </select>
+
+        <select id="themeFilter">
+          <option value="">Tema</option>
+        </select>
+
+        <select id="deadlineFilter">
+          <option value="all">Todas las convocatorias</option>
+          <option value="180" selected>Próximos 6 meses</option>
+          <option value="30">≤ 30 días</option>
+          <option value="60">≤ 60 días</option>
+          <option value="90">≤ 90 días</option>
+          <option value="continuous">Call continuo</option>
+        </select>
+
+        <button class="secondary" id="downloadExcel">Descargar Excel</button>
+      </div>
+    </div>
+
+    <section class="panel" style="margin-top:14px">
+      <div class="cardsGrid" id="cards"></div>
+      <footer id="updated"></footer>
+    </section>
+  </section>
+</main>
+
+<script>
+const ORCID_URL = 'https://orcid.org/0000-0002-2529-9155';
+const LINKEDIN_URL = 'https://www.linkedin.com/';
+const EMAIL_URL = 'mailto:cegeorger@ube.edu.ec?subject=Asesoría%20para%20publicar%20ponencia%20o%20artículo';
+
+let MODE = null;
+let DATA = [];
+let filtered = [];
+let sortKey = 'deadline';
+let sortDir = 1;
+
+const EMBEDDED_DATA = [
+  {
+    id: 'conf-csedu-2027-regular',
+    type: 'conference',
+    name: 'CSEDU 2027 – International Conference on Computer Supported Education',
+    displayName: 'CSEDU 2027',
+    eventLocation: 'Por confirmar / SCITEPRESS',
+    eventDates: '16–18 abril 2027',
+    deadline: '2026-11-17',
+    deadlineLabel: 'Regular papers',
+    quartile: 'N/A',
+    costValue: 590,
+    currency: 'EUR',
+    cost: 'EUR 590 autor temprano',
+    costBucket: '751-1500',
+    callTitle: 'Regular Paper Submission',
+    themeLine: 'Educación asistida por tecnología, IA y e-learning',
+    topics: ['IA en educación','educación a distancia','diseño instruccional','learning analytics','e-learning','pedagogías emergentes'],
+    indexing: 'Proceedings submitted for indexing by Scopus, EI, WoS/CPCI, DBLP',
+    status: 'Call activo',
+    url: 'https://csedu.scitevents.org/CallForPapers.aspx',
+    entityUrl: 'https://csedu.scitevents.org/',
+    notes: 'Completar paper; abstracts no se publican en proceedings.'
+  },
+  {
+    id: 'conf-csedu-2027-position',
+    type: 'conference',
+    name: 'CSEDU 2027 – International Conference on Computer Supported Education',
+    displayName: 'CSEDU 2027',
+    eventLocation: 'Por confirmar / SCITEPRESS',
+    eventDates: '16–18 abril 2027',
+    deadline: '2026-12-21',
+    deadlineLabel: 'Position / Regular papers',
+    quartile: 'N/A',
+    costValue: 590,
+    currency: 'EUR',
+    cost: 'EUR 590 autor temprano',
+    costBucket: '751-1500',
+    callTitle: 'Position / Regular Paper Submission',
+    themeLine: 'Educación asistida por tecnología, IA y e-learning',
+    topics: ['IA en educación','educación a distancia','diseño instruccional','learning analytics','e-learning','pedagogías emergentes'],
+    indexing: 'Proceedings submitted for indexing by Scopus, EI, WoS/CPCI, DBLP',
+    status: 'Call activo',
+    url: 'https://csedu.scitevents.org/CallForPapers.aspx',
+    entityUrl: 'https://csedu.scitevents.org/',
+    notes: 'Segunda ronda; verificar política de publicación.'
+  },
+  {
+    id: 'conf-icetc-2026',
+    type: 'conference',
+    name: 'ICETC 2026 – International Conference on Education Technology and Computers',
+    displayName: 'ICETC 2026',
+    eventLocation: 'Porto, Portugal',
+    eventDates: '14–17 diciembre 2026',
+    deadline: '2026-07-10',
+    deadlineLabel: 'Full paper / abstract',
+    quartile: 'N/A',
+    costValue: 600,
+    currency: 'USD',
+    cost: 'USD 600 presentación + publicación',
+    costBucket: '751-1500',
+    callTitle: 'Education Technology and Computers',
+    themeLine: 'Tecnología educativa, IA, analítica y diseño instruccional',
+    topics: ['IA en educación','educación híbrida','VR/AR','learning analytics','gamificación','curriculum','diseño instruccional'],
+    indexing: 'Proceedings; edición previa reportada como indexada en Ei Compendex y Scopus',
+    status: 'Call activo',
+    url: 'https://www.icetc.org/cfp.html',
+    entityUrl: 'https://www.icetc.org/',
+    notes: 'Publicación en proceedings tras aceptación, registro y presentación.'
+  },
+  {
+    id: 'conf-iceel-2026',
+    type: 'conference',
+    name: 'ICEEL 2026 – International Conference on Education and E-Learning',
+    displayName: 'ICEEL 2026',
+    eventLocation: 'Tokyo, Japón',
+    eventDates: '27–29 noviembre 2026',
+    deadline: '2026-08-15',
+    deadlineLabel: 'Submission deadline',
+    quartile: 'N/A',
+    costValue: 570,
+    currency: 'USD',
+    cost: 'USD 570 autor regular temprano',
+    costBucket: '751-1500',
+    callTitle: 'Future-Ready Learners: Reimagining Education and E-Learning',
+    themeLine: 'E-learning, educación virtual, IA y aprendizaje abierto',
+    topics: ['e-learning','educación a distancia','IA en educación','educación abierta','LMS','gamificación','mobile learning'],
+    indexing: 'Papers submitted to Ei Compendex and Scopus; ediciones previas listadas como Scopus',
+    status: 'Call activo',
+    url: 'https://www.iceel.org/cfp.html',
+    entityUrl: 'https://www.iceel.org/',
+    notes: 'Full paper para publicación; abstract sólo presentación.'
+  },
+  {
+    id: 'jour-caeo-ai-africa',
+    type: 'journal',
+    name: 'Computers and Education Open',
+    displayName: 'Computers and Education Open',
+    eventLocation: 'Revista',
+    eventDates: 'Recepción editorial',
+    deadline: '2026-06-30',
+    deadlineLabel: 'Submission deadline',
+    quartile: 'Q1',
+    costValue: 1790,
+    currency: 'USD',
+    cost: 'USD 1,790 APC',
+    costBucket: '1500plus',
+    callTitle: 'Artificial Intelligence in African Education: Innovations, Equity, and Sustainability',
+    themeLine: 'IA, equidad e innovación educativa',
+    topics: ['IA en educación','innovación educativa','equidad digital','sostenibilidad','learning analytics'],
+    indexing: 'Revista Scopus / CiteScore visible',
+    status: 'Call activo',
+    url: 'https://www.sciencedirect.com/special-issue/322103/artificial-intelligence-in-african-education-innovations-equity-and-sustainability',
+    entityUrl: 'https://www.sciencedirect.com/journal/computers-and-education-open',
+    notes: 'Call de número especial.'
+  },
+  {
+    id: 'jour-education-sciences-tel',
+    type: 'journal',
+    name: 'Education Sciences',
+    displayName: 'Education Sciences',
+    eventLocation: 'Revista',
+    eventDates: 'Recepción editorial',
+    deadline: '2026-06-30',
+    deadlineLabel: 'Submission deadline',
+    quartile: 'Q1',
+    costValue: 2600,
+    currency: 'CHF',
+    cost: 'CHF 2,600 APC',
+    costBucket: '1500plus',
+    callTitle: 'Technology-Enhanced Learning in Tertiary Education',
+    themeLine: 'E-learning y educación superior',
+    topics: ['technology-enhanced learning','e-learning','educación superior','diseño instruccional','innovación educativa'],
+    indexing: 'Revista Scopus / CiteScore visible',
+    status: 'Call activo',
+    url: 'https://www.mdpi.com/journal/education/special_issues/WUJ1I338R2',
+    entityUrl: 'https://www.mdpi.com/journal/education',
+    notes: 'Special Issue.'
+  },
+  {
+    id: 'jour-education-sciences-hci',
+    type: 'journal',
+    name: 'Education Sciences',
+    displayName: 'Education Sciences',
+    eventLocation: 'Revista',
+    eventDates: 'Recepción editorial',
+    deadline: '2026-06-30',
+    deadlineLabel: 'Submission deadline',
+    quartile: 'Q1',
+    costValue: 2600,
+    currency: 'CHF',
+    cost: 'CHF 2,600 APC',
+    costBucket: '1500plus',
+    callTitle: 'Human–Computer Interaction for Education: Creating Engaging and Inclusive Digital Learning Experiences',
+    themeLine: 'HCI, inclusión y aprendizaje digital',
+    topics: ['HCI','aprendizaje digital','inclusión','UX educativa','EdTech'],
+    indexing: 'Revista Scopus / CiteScore visible',
+    status: 'Call activo',
+    url: 'https://www.mdpi.com/journal/education/special_issues/85L3S8J8MO',
+    entityUrl: 'https://www.mdpi.com/journal/education',
+    notes: 'Special Issue.'
+  },
+  {
+    id: 'jour-etrd-genai-k12',
+    type: 'journal',
+    name: 'Educational Technology Research and Development',
+    displayName: 'Educational Technology Research and Development',
+    eventLocation: 'Revista',
+    eventDates: 'Recepción editorial',
+    deadline: '2026-07-05',
+    deadlineLabel: 'Submission deadline',
+    quartile: 'Q1',
+    costValue: 0,
+    currency: 'USD',
+    cost: 'USD 0 envío estándar',
+    costBucket: 'free',
+    callTitle: 'Generative AI and the Future of K-12 Education: Towards Sustainable and Ethical Innovations to Strengthen Human Agency',
+    themeLine: 'IA generativa, educación escolar y ética',
+    topics: ['IA generativa','K-12','ética','agencia humana','diseño instruccional'],
+    indexing: 'Revista Scopus',
+    status: 'Call activo',
+    url: 'https://link.springer.com/collections/bfbdjfifdg',
+    entityUrl: 'https://link.springer.com/journal/11423',
+    notes: 'Special Issue.'
+  },
+  {
+    id: 'jour-teacher-education-global',
+    type: 'journal',
+    name: 'Journal of Teacher Education',
+    displayName: 'Journal of Teacher Education',
+    eventLocation: 'Revista',
+    eventDates: 'Recepción editorial',
+    deadline: '2026-07-15',
+    deadlineLabel: 'Submission deadline',
+    quartile: 'Q1',
+    costValue: 0,
+    currency: 'USD',
+    cost: 'USD 0 envío estándar',
+    costBucket: 'free',
+    callTitle: 'Global Competence: Educating Teachers to Improve the World',
+    themeLine: 'Formación docente y competencia global',
+    topics: ['formación docente','competencia global','pedagogías','curriculum'],
+    indexing: 'Revista Scopus',
+    status: 'Call activo',
+    url: 'https://journals.sagepub.com/page/jte/call-for-papers/global-competence-educating-teachers-to-improve-the-world',
+    entityUrl: 'https://journals.sagepub.com/home/jte',
+    notes: 'Call de revista.'
+  },
+  {
+    id: 'jour-educational-psychology-feedback',
+    type: 'journal',
+    name: 'Educational Psychology',
+    displayName: 'Educational Psychology',
+    eventLocation: 'Revista',
+    eventDates: 'Recepción editorial',
+    deadline: '2026-07-31',
+    deadlineLabel: 'Submission deadline',
+    quartile: 'Q1',
+    costValue: 0,
+    currency: 'USD',
+    cost: 'USD 0 envío estándar',
+    costBucket: 'free',
+    callTitle: 'Unpacking the Black Box of AI-Assisted Feedback: Teachers’ Feedback Perceptions, Emotions, Actions, and Literacies',
+    themeLine: 'IA, feedback y psicología educativa',
+    topics: ['IA en educación','feedback','literacidades','psicología educativa','formación docente'],
+    indexing: 'Revista Scopus',
+    status: 'Call activo',
+    url: 'https://think.taylorandfrancis.com/special_issues/unpacking-the-black-box-of-ai-assisted-feedback-teachers-feedback-perceptions-emotions-actions-and-literacies/',
+    entityUrl: 'https://www.tandfonline.com/journals/hedp20',
+    notes: 'Special Issue.'
+  },
+  {
+    id: 'jour-learning-media-tech-critical-ai',
+    type: 'journal',
+    name: 'Learning, Media and Technology',
+    displayName: 'Learning, Media and Technology',
+    eventLocation: 'Revista',
+    eventDates: 'Recepción editorial',
+    deadline: '2026-08-31',
+    deadlineLabel: 'Submission deadline',
+    quartile: 'Q1',
+    costValue: 0,
+    currency: 'USD',
+    cost: 'USD 0 envío estándar',
+    costBucket: 'free',
+    callTitle: 'Towards a Critical Approach to AI in Education',
+    themeLine: 'IA crítica, pedagogía y tecnologías educativas',
+    topics: ['IA en educación','pedagogías críticas','tecnologías emergentes','ética','sociotécnico'],
+    indexing: 'Revista Scopus',
+    status: 'Call activo',
+    url: 'https://think.taylorandfrancis.com/special_issues/towards-a-critical-approach-to-ai-in-education/',
+    entityUrl: 'https://www.tandfonline.com/journals/cjem20',
+    notes: 'Special Issue.'
+  },
+  {
+    id: 'jour-discover-education-learning-analytics',
+    type: 'journal',
+    name: 'Discover Education',
+    displayName: 'Discover Education',
+    eventLocation: 'Revista',
+    eventDates: 'Recepción editorial',
+    deadline: '2026-08-31',
+    deadlineLabel: 'Submission deadline',
+    quartile: 'Q2',
+    costValue: 0,
+    currency: 'USD',
+    cost: 'USD 0 envío estándar',
+    costBucket: 'free',
+    callTitle: 'Teaching and Learning Analytics for Personalized, Equitable, and Data-Informed Education',
+    themeLine: 'Learning analytics y educación personalizada',
+    topics: ['learning analytics','personalización','educación basada en datos','equidad','innovación educativa'],
+    indexing: 'Revista Scopus',
+    status: 'Call activo',
+    url: 'https://link.springer.com/collections/fcaedhedfb',
+    entityUrl: 'https://link.springer.com/journal/44217',
+    notes: 'Collection.'
+  },
+  {
+    id: 'jour-discover-education-computational-thinking',
+    type: 'journal',
+    name: 'Discover Education',
+    displayName: 'Discover Education',
+    eventLocation: 'Revista',
+    eventDates: 'Recepción editorial',
+    deadline: '2026-09-30',
+    deadlineLabel: 'Submission deadline',
+    quartile: 'Q2',
+    costValue: 0,
+    currency: 'USD',
+    cost: 'USD 0 envío estándar',
+    costBucket: 'free',
+    callTitle: 'Computational Thinking in Education: Bridging Theory, Practice, and Innovation',
+    themeLine: 'Pensamiento computacional e innovación educativa',
+    topics: ['pensamiento computacional','innovación educativa','curriculum','STEM','diseño instruccional'],
+    indexing: 'Revista Scopus',
+    status: 'Call activo',
+    url: 'https://link.springer.com/collections/ifeaaddgbh',
+    entityUrl: 'https://link.springer.com/journal/44217',
+    notes: 'Collection.'
+  },
+  {
+    id: 'jour-frontiers-education-continuous',
+    type: 'journal',
+    name: 'Frontiers in Education',
+    displayName: 'Frontiers in Education',
+    eventLocation: 'Revista',
+    eventDates: 'Recepción continua',
+    deadline: null,
+    deadlineLabel: 'Recepción continua',
+    quartile: 'Q2',
+    costValue: 2295,
+    currency: 'USD',
+    cost: 'USD 2,295 APC aprox.',
+    costBucket: '1500plus',
+    callTitle: 'Recepción continua de artículos en educación, tecnología educativa, formación docente y educación superior',
+    themeLine: 'Educación, tecnología educativa y pedagogía',
+    topics: ['educación superior','EdTech','formación docente','pedagogías emergentes','innovación educativa'],
+    indexing: 'Revista Scopus',
+    status: 'Recepción continua',
+    url: 'https://www.frontiersin.org/journals/education',
+    entityUrl: 'https://www.frontiersin.org/journals/education',
+    notes: 'Revista sin call único obligatorio; recibe manuscritos en secciones temáticas.'
+  },
+  {
+    id: 'jour-ieee-tlt-continuous',
+    type: 'journal',
+    name: 'IEEE Transactions on Learning Technologies',
+    displayName: 'IEEE Transactions on Learning Technologies',
+    eventLocation: 'Revista',
+    eventDates: 'Recepción continua',
+    deadline: null,
+    deadlineLabel: 'Recepción continua',
+    quartile: 'Q1',
+    costValue: 0,
+    currency: 'USD',
+    cost: 'USD 0 envío estándar',
+    costBucket: 'free',
+    callTitle: 'Recepción continua de manuscritos sobre tecnologías para el aprendizaje',
+    themeLine: 'Learning technologies, IA y analítica',
+    topics: ['learning technologies','IA en educación','learning analytics','educación a distancia','diseño instruccional'],
+    indexing: 'Revista Scopus',
+    status: 'Recepción continua',
+    url: 'https://www.computer.org/csdl/journal/lt',
+    entityUrl: 'https://www.computer.org/csdl/journal/lt',
+    notes: 'Revista Scopus Q1; verificar APC sólo si se elige modalidad open access.'
+  },
+{
+  "id": "scimago-comunicar",
+  "type": "journal",
+  "name": "Comunicar",
+  "displayName": "Comunicar",
+  "eventLocation": "Revista / España",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q1",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Comunicar",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "educación mediática",
+    "tecnología educativa",
+    "comunicación",
+    "alfabetización digital",
+    "innovación educativa"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://www.revistacomunicar.com/",
+  "entityUrl": "https://www.revistacomunicar.com/",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-revista-psicodidactica",
+  "type": "journal",
+  "name": "Revista de Psicodidáctica",
+  "displayName": "Revista de Psicodidáctica",
+  "eventLocation": "Revista / España",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q1",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Revista de Psicodidáctica",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "psicodidáctica",
+    "aprendizaje",
+    "evaluación",
+    "innovación educativa"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://ojs.ehu.eus/index.php/psicodidactica",
+  "entityUrl": "https://ojs.ehu.eus/index.php/psicodidactica",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-educacion-xx1",
+  "type": "journal",
+  "name": "Educación XX1",
+  "displayName": "Educación XX1",
+  "eventLocation": "Revista / España",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q1",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Educación XX1",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "educación a distancia",
+    "educación superior",
+    "política educativa",
+    "innovación educativa"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://revistas.uned.es/index.php/educacionXX1",
+  "entityUrl": "https://revistas.uned.es/index.php/educacionXX1",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-ried",
+  "type": "journal",
+  "name": "RIED - Revista Iberoamericana de Educación a Distancia",
+  "displayName": "RIED - Revista Iberoamericana de Educación a Distancia",
+  "eventLocation": "Revista / España",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q1",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "RIED - Revista Iberoamericana de Educación a Distancia",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "educación a distancia",
+    "e-learning",
+    "tecnología educativa",
+    "diseño instruccional"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://revistas.uned.es/index.php/ried",
+  "entityUrl": "https://revistas.uned.es/index.php/ried",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-revista-educacion",
+  "type": "journal",
+  "name": "Revista de Educación",
+  "displayName": "Revista de Educación",
+  "eventLocation": "Revista / España",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q1",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Revista de Educación",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "educación superior",
+    "política educativa",
+    "evaluación",
+    "curriculum"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://www.educacionfpydeportes.gob.es/revista-de-educacion/inicio.html",
+  "entityUrl": "https://www.educacionfpydeportes.gob.es/revista-de-educacion/inicio.html",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-revista-espanola-pedagogia",
+  "type": "journal",
+  "name": "Revista Española de Pedagogía",
+  "displayName": "Revista Española de Pedagogía",
+  "eventLocation": "Revista / España",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q1",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Revista Española de Pedagogía",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "pedagogía",
+    "teoría educativa",
+    "ética educativa",
+    "curriculum"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://revistadepedagogia.org/",
+  "entityUrl": "https://revistadepedagogia.org/",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-cultura-educacion",
+  "type": "journal",
+  "name": "Cultura y Educación",
+  "displayName": "Cultura y Educación",
+  "eventLocation": "Revista / España",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q2",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Cultura y Educación",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "cultura",
+    "aprendizaje",
+    "psicología educativa",
+    "pedagogías"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://www.tandfonline.com/journals/rcye20",
+  "entityUrl": "https://www.tandfonline.com/journals/rcye20",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-infancia-aprendizaje",
+  "type": "journal",
+  "name": "Infancia y Aprendizaje",
+  "displayName": "Infancia y Aprendizaje",
+  "eventLocation": "Revista / España",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q2",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Infancia y Aprendizaje",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "aprendizaje",
+    "desarrollo",
+    "educación infantil",
+    "psicología educativa"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://www.tandfonline.com/journals/riya20",
+  "entityUrl": "https://www.tandfonline.com/journals/riya20",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-relieve",
+  "type": "journal",
+  "name": "RELIEVE - Revista Electrónica de Investigación y Evaluación Educativa",
+  "displayName": "RELIEVE - Revista Electrónica de Investigación y Evaluación Educativa",
+  "eventLocation": "Revista / España",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q2",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "RELIEVE - Revista Electrónica de Investigación y Evaluación Educativa",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "evaluación educativa",
+    "investigación educativa",
+    "analítica educativa",
+    "innovación educativa"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://revistaseug.ugr.es/index.php/RELIEVE",
+  "entityUrl": "https://revistaseug.ugr.es/index.php/RELIEVE",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-pixel-bit",
+  "type": "journal",
+  "name": "Pixel-Bit. Revista de Medios y Educación",
+  "displayName": "Pixel-Bit. Revista de Medios y Educación",
+  "eventLocation": "Revista / España",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q2",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Pixel-Bit. Revista de Medios y Educación",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "tecnología educativa",
+    "medios digitales",
+    "e-learning",
+    "diseño instruccional"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://revistascientificas.us.es/index.php/PixelBit",
+  "entityUrl": "https://revistascientificas.us.es/index.php/PixelBit",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-revista-investigacion-educativa",
+  "type": "journal",
+  "name": "Revista de Investigación Educativa",
+  "displayName": "Revista de Investigación Educativa",
+  "eventLocation": "Revista / España",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q2",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Revista de Investigación Educativa",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "investigación educativa",
+    "evaluación",
+    "metodología",
+    "educación superior"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://revistas.um.es/rie",
+  "entityUrl": "https://revistas.um.es/rie",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-profesorado",
+  "type": "journal",
+  "name": "Profesorado. Revista de Currículum y Formación del Profesorado",
+  "displayName": "Profesorado. Revista de Currículum y Formación del Profesorado",
+  "eventLocation": "Revista / España",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q2",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Profesorado. Revista de Currículum y Formación del Profesorado",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "formación docente",
+    "pedagogías",
+    "didáctica",
+    "curriculum"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://revistaseug.ugr.es/index.php/profesorado",
+  "entityUrl": "https://revistaseug.ugr.es/index.php/profesorado",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-red",
+  "type": "journal",
+  "name": "RED. Revista de Educación a Distancia",
+  "displayName": "RED. Revista de Educación a Distancia",
+  "eventLocation": "Revista / España",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q2",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "RED. Revista de Educación a Distancia",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "educación a distancia",
+    "e-learning",
+    "tecnología educativa",
+    "diseño instruccional"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://revistas.um.es/red",
+  "entityUrl": "https://revistas.um.es/red",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-revista-complutense-educacion",
+  "type": "journal",
+  "name": "Revista Complutense de Educación",
+  "displayName": "Revista Complutense de Educación",
+  "eventLocation": "Revista / España",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q2",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Revista Complutense de Educación",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "educación",
+    "pedagogías",
+    "curriculum",
+    "innovación educativa"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://revistas.ucm.es/index.php/RCED",
+  "entityUrl": "https://revistas.ucm.es/index.php/RCED",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-bordon",
+  "type": "journal",
+  "name": "Bordón. Revista de Pedagogía",
+  "displayName": "Bordón. Revista de Pedagogía",
+  "eventLocation": "Revista / España",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q2",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Bordón. Revista de Pedagogía",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "pedagogía",
+    "política educativa",
+    "curriculum",
+    "formación docente"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://recyt.fecyt.es/index.php/BORDON",
+  "entityUrl": "https://recyt.fecyt.es/index.php/BORDON",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-aula-abierta",
+  "type": "journal",
+  "name": "Aula Abierta",
+  "displayName": "Aula Abierta",
+  "eventLocation": "Revista / España",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q2",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Aula Abierta",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "didáctica",
+    "innovación educativa",
+    "formación docente",
+    "educación superior"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://reunido.uniovi.es/index.php/AA",
+  "entityUrl": "https://reunido.uniovi.es/index.php/AA",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-rieoei",
+  "type": "journal",
+  "name": "Revista Iberoamericana de Educación",
+  "displayName": "Revista Iberoamericana de Educación",
+  "eventLocation": "Revista / Iberoamérica",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q2",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Revista Iberoamericana de Educación",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "educación iberoamericana",
+    "política educativa",
+    "inclusión",
+    "innovación educativa"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://rieoei.org/RIE",
+  "entityUrl": "https://rieoei.org/RIE",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-perfiles-educativos",
+  "type": "journal",
+  "name": "Perfiles Educativos",
+  "displayName": "Perfiles Educativos",
+  "eventLocation": "Revista / México",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q3",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Perfiles Educativos",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "investigación educativa",
+    "política educativa",
+    "curriculum",
+    "educación superior"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://perfileseducativos.unam.mx/iisue_pe/index.php/perfiles",
+  "entityUrl": "https://perfileseducativos.unam.mx/iisue_pe/index.php/perfiles",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-rmie",
+  "type": "journal",
+  "name": "Revista Mexicana de Investigación Educativa",
+  "displayName": "Revista Mexicana de Investigación Educativa",
+  "eventLocation": "Revista / México",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q3",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Revista Mexicana de Investigación Educativa",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "investigación educativa",
+    "política educativa",
+    "curriculum",
+    "inclusión"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://www.comie.org.mx/revista/v2018/rmie/",
+  "entityUrl": "https://www.comie.org.mx/revista/v2018/rmie/",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-redie",
+  "type": "journal",
+  "name": "Revista Electrónica de Investigación Educativa",
+  "displayName": "Revista Electrónica de Investigación Educativa",
+  "eventLocation": "Revista / México",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q3",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Revista Electrónica de Investigación Educativa",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "investigación educativa",
+    "tecnología educativa",
+    "innovación educativa",
+    "educación superior"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://redie.uabc.mx/redie",
+  "entityUrl": "https://redie.uabc.mx/redie",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-revista-colombiana-educacion",
+  "type": "journal",
+  "name": "Revista Colombiana de Educación",
+  "displayName": "Revista Colombiana de Educación",
+  "eventLocation": "Revista / Colombia",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q3",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Revista Colombiana de Educación",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "educación iberoamericana",
+    "política educativa",
+    "inclusión",
+    "innovación educativa"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://revistas.pedagogica.edu.co/index.php/RCE",
+  "entityUrl": "https://revistas.pedagogica.edu.co/index.php/RCE",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-magis",
+  "type": "journal",
+  "name": "Magis. Revista Internacional de Investigación en Educación",
+  "displayName": "Magis. Revista Internacional de Investigación en Educación",
+  "eventLocation": "Revista / Colombia",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q3",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Magis. Revista Internacional de Investigación en Educación",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "investigación educativa",
+    "pedagogías",
+    "educación superior",
+    "innovación educativa"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://revistas.javeriana.edu.co/index.php/MAGIS",
+  "entityUrl": "https://revistas.javeriana.edu.co/index.php/MAGIS",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-educacion-educadores",
+  "type": "journal",
+  "name": "Educación y Educadores",
+  "displayName": "Educación y Educadores",
+  "eventLocation": "Revista / Colombia",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q3",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Educación y Educadores",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "formación docente",
+    "pedagogías",
+    "didáctica",
+    "curriculum"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://educacionyeducadores.unisabana.edu.co/",
+  "entityUrl": "https://educacionyeducadores.unisabana.edu.co/",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-praxis-saber",
+  "type": "journal",
+  "name": "Praxis & Saber",
+  "displayName": "Praxis & Saber",
+  "eventLocation": "Revista / Colombia",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q3",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Praxis & Saber",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "pedagogías",
+    "didáctica",
+    "curriculum",
+    "formación docente"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://revistas.uptc.edu.co/index.php/praxis_saber",
+  "entityUrl": "https://revistas.uptc.edu.co/index.php/praxis_saber",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-estudios-pedagogicos",
+  "type": "journal",
+  "name": "Estudios Pedagógicos",
+  "displayName": "Estudios Pedagógicos",
+  "eventLocation": "Revista / Chile",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q3",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Estudios Pedagógicos",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "educación",
+    "pedagogías",
+    "curriculum",
+    "innovación educativa"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "http://revistas.uach.cl/index.php/estped",
+  "entityUrl": "http://revistas.uach.cl/index.php/estped",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-calidad-educacion",
+  "type": "journal",
+  "name": "Calidad en la Educación",
+  "displayName": "Calidad en la Educación",
+  "eventLocation": "Revista / Chile",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q3",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Calidad en la Educación",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "calidad educativa",
+    "educación superior",
+    "política educativa",
+    "evaluación"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://www.calidadenlaeducacion.cl/index.php/rce",
+  "entityUrl": "https://www.calidadenlaeducacion.cl/index.php/rce",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-pensamiento-educativo",
+  "type": "journal",
+  "name": "Pensamiento Educativo",
+  "displayName": "Pensamiento Educativo",
+  "eventLocation": "Revista / Chile",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q3",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Pensamiento Educativo",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "política educativa",
+    "curriculum",
+    "formación docente",
+    "inclusión"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://pensamientoeducativo.uc.cl/",
+  "entityUrl": "https://pensamientoeducativo.uc.cl/",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-revista-portuguesa-educacao",
+  "type": "journal",
+  "name": "Revista Portuguesa de Educação",
+  "displayName": "Revista Portuguesa de Educação",
+  "eventLocation": "Revista / Portugal",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q3",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Revista Portuguesa de Educação",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "educación",
+    "pedagogías",
+    "curriculum",
+    "innovación educativa"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://revistas.rcaap.pt/rpe",
+  "entityUrl": "https://revistas.rcaap.pt/rpe",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-sisyphus",
+  "type": "journal",
+  "name": "Sisyphus - Journal of Education",
+  "displayName": "Sisyphus - Journal of Education",
+  "eventLocation": "Revista / Portugal",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q3",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Sisyphus - Journal of Education",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "política educativa",
+    "educación comparada",
+    "pedagogías",
+    "curriculum"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://revistas.ulisboa.pt/index.php/sisyphus",
+  "entityUrl": "https://revistas.ulisboa.pt/index.php/sisyphus",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-cadernos-pesquisa",
+  "type": "journal",
+  "name": "Cadernos de Pesquisa",
+  "displayName": "Cadernos de Pesquisa",
+  "eventLocation": "Revista / Brasil",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q3",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Cadernos de Pesquisa",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "investigación educativa",
+    "política educativa",
+    "evaluación",
+    "inclusión"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://publicacoes.fcc.org.br/cp",
+  "entityUrl": "https://publicacoes.fcc.org.br/cp",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-educacao-sociedade",
+  "type": "journal",
+  "name": "Educação & Sociedade",
+  "displayName": "Educação & Sociedade",
+  "eventLocation": "Revista / Brasil",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q3",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Educação & Sociedade",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "política educativa",
+    "sociología de la educación",
+    "inclusión",
+    "educación superior"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://www.scielo.br/j/es/",
+  "entityUrl": "https://www.scielo.br/j/es/",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-educacao-pesquisa",
+  "type": "journal",
+  "name": "Educação e Pesquisa",
+  "displayName": "Educação e Pesquisa",
+  "eventLocation": "Revista / Brasil",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q3",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Educação e Pesquisa",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "educación",
+    "pedagogías",
+    "curriculum",
+    "innovación educativa"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://www.scielo.br/j/ep/",
+  "entityUrl": "https://www.scielo.br/j/ep/",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-ensaio",
+  "type": "journal",
+  "name": "Ensaio: Avaliação e Políticas Públicas em Educação",
+  "displayName": "Ensaio: Avaliação e Políticas Públicas em Educação",
+  "eventLocation": "Revista / Brasil",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q3",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Ensaio: Avaliação e Políticas Públicas em Educação",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "evaluación",
+    "política educativa",
+    "calidad educativa",
+    "educación superior"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://www.scielo.br/j/ensaio/",
+  "entityUrl": "https://www.scielo.br/j/ensaio/",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-formacion-universitaria",
+  "type": "journal",
+  "name": "Formación Universitaria",
+  "displayName": "Formación Universitaria",
+  "eventLocation": "Revista / Chile",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q3",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Formación Universitaria",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "educación superior",
+    "innovación educativa",
+    "STEM",
+    "curriculum"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://www.scielo.cl/scielo.php?script=sci_serial&pid=0718-5006",
+  "entityUrl": "https://www.scielo.cl/scielo.php?script=sci_serial&pid=0718-5006",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-alteridad",
+  "type": "journal",
+  "name": "Alteridad. Revista de Educación",
+  "displayName": "Alteridad. Revista de Educación",
+  "eventLocation": "Revista / Ecuador",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q4",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Alteridad. Revista de Educación",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "educación",
+    "tecnología educativa",
+    "inclusión",
+    "innovación educativa"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://alteridad.ups.edu.ec/",
+  "entityUrl": "https://alteridad.ups.edu.ec/",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-sophia",
+  "type": "journal",
+  "name": "Sophia. Colección de Filosofía de la Educación",
+  "displayName": "Sophia. Colección de Filosofía de la Educación",
+  "eventLocation": "Revista / Ecuador",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q4",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Sophia. Colección de Filosofía de la Educación",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "filosofía de la educación",
+    "pedagogías",
+    "ética educativa",
+    "curriculum"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://sophia.ups.edu.ec/",
+  "entityUrl": "https://sophia.ups.edu.ec/",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-educare",
+  "type": "journal",
+  "name": "Revista Electrónica Educare",
+  "displayName": "Revista Electrónica Educare",
+  "eventLocation": "Revista / Costa Rica",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q4",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Revista Electrónica Educare",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "educación",
+    "pedagogías",
+    "curriculum",
+    "innovación educativa"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://www.revistas.una.ac.cr/index.php/EDUCARE",
+  "entityUrl": "https://www.revistas.una.ac.cr/index.php/EDUCARE",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-aie",
+  "type": "journal",
+  "name": "Actualidades Investigativas en Educación",
+  "displayName": "Actualidades Investigativas en Educación",
+  "eventLocation": "Revista / Costa Rica",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q4",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Actualidades Investigativas en Educación",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "investigación educativa",
+    "innovación educativa",
+    "pedagogías",
+    "educación superior"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://revistas.ucr.ac.cr/index.php/aie",
+  "entityUrl": "https://revistas.ucr.ac.cr/index.php/aie",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-paginas-educacion",
+  "type": "journal",
+  "name": "Páginas de Educación",
+  "displayName": "Páginas de Educación",
+  "eventLocation": "Revista / Uruguay",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q4",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Páginas de Educación",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "educación",
+    "pedagogías",
+    "curriculum",
+    "innovación educativa"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://revistas.ucu.edu.uy/index.php/paginasdeeducacion",
+  "entityUrl": "https://revistas.ucu.edu.uy/index.php/paginasdeeducacion",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-innovaciones-educativas",
+  "type": "journal",
+  "name": "Innovaciones Educativas",
+  "displayName": "Innovaciones Educativas",
+  "eventLocation": "Revista / Costa Rica",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q4",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Innovaciones Educativas",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "innovación educativa",
+    "tecnología educativa",
+    "educación a distancia",
+    "formación docente"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://revistas.uned.ac.cr/index.php/innovaciones",
+  "entityUrl": "https://revistas.uned.ac.cr/index.php/innovaciones",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-revista-brasileira-estudos-pedagogicos",
+  "type": "journal",
+  "name": "Revista Brasileira de Estudos Pedagógicos",
+  "displayName": "Revista Brasileira de Estudos Pedagógicos",
+  "eventLocation": "Revista / Brasil",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q4",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Revista Brasileira de Estudos Pedagógicos",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "estudios pedagógicos",
+    "política educativa",
+    "evaluación",
+    "curriculum"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://rbep.inep.gov.br/ojs3/index.php/rbep",
+  "entityUrl": "https://rbep.inep.gov.br/ojs3/index.php/rbep",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "scimago-educacao-revista",
+  "type": "journal",
+  "name": "Educação em Revista",
+  "displayName": "Educação em Revista",
+  "eventLocation": "Revista / Brasil",
+  "eventDates": "Call continuo",
+  "deadline": null,
+  "deadlineLabel": "Call continuo",
+  "quartile": "Q4",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar política de envío/APC",
+  "costBucket": "unknown",
+  "callTitle": "Educação em Revista",
+  "themeLine": "Educación, innovación educativa, pedagogías y áreas afines",
+  "topics": [
+    "educación",
+    "pedagogías",
+    "curriculum",
+    "innovación educativa"
+  ],
+  "indexing": "SCImago / Scopus – categoría Education, región Iberoamérica",
+  "status": "Call continuo",
+  "url": "https://www.scielo.br/j/edur/",
+  "entityUrl": "https://www.scielo.br/j/edur/",
+  "notes": "Revista listada en SCImago para Education en Iberoamérica. Verificar normas para autores y ventanas editoriales vigentes."
+},
+{
+  "id": "conf-ieee-tale-2026",
+  "type": "conference",
+  "name": "IEEE TALE 2026 – International Conference on Teaching, Assessment, and Learning for Engineers",
+  "displayName": "IEEE TALE 2026",
+  "eventLocation": "Pattaya, Thailand",
+  "eventDates": "2–4 diciembre 2026",
+  "deadline": "2026-07-26",
+  "deadlineLabel": "Paper Submission Deadline – Extended",
+  "quartile": "N/A",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar registration fees",
+  "costBucket": "unknown",
+  "callTitle": "AI-Augmented Learning: Redefining the Future of Engineering & Technology Education",
+  "themeLine": "IA, tecnología educativa, STEM y educación en ingeniería",
+  "topics": [
+    "IA en educación",
+    "tecnología educativa",
+    "STEM",
+    "assessment",
+    "learning technologies",
+    "educación superior",
+    "diseño instruccional"
+  ],
+  "indexing": "IEEE Education Society; accepted peer-reviewed papers presented at TALE are published in proceedings and submitted to IEEE Xplore.",
+  "status": "Call activo",
+  "url": "https://tale-conference.org/2026",
+  "entityUrl": "https://tale-conference.org/",
+  "notes": "IEEE Education Society; Región 10. Se incluye como IEEE activo por afinidad temática."
+},
+{
+  "id": "conf-ieee-fie-2026",
+  "type": "conference",
+  "name": "IEEE FIE 2026 – Frontiers in Education Conference",
+  "displayName": "IEEE FIE 2026",
+  "eventLocation": "Paphos, Cyprus",
+  "eventDates": "11–14 octubre 2026",
+  "deadline": "2026-07-20",
+  "deadlineLabel": "Final Camera-Ready Paper Submission",
+  "quartile": "N/A",
+  "costValue": null,
+  "currency": "",
+  "cost": "Consultar registration fees",
+  "costBucket": "unknown",
+  "callTitle": "Engineering and Computing Education in the Large Language Model Era",
+  "themeLine": "Educación en ingeniería, computación, IA generativa y LLM",
+  "topics": [
+    "IA generativa",
+    "LLM",
+    "educación en ingeniería",
+    "computing education",
+    "tecnología educativa",
+    "pedagogías emergentes"
+  ],
+  "indexing": "IEEE Education Society / IEEE Computer Society / ASEE; accepted papers presented in person appear in proceedings and are published in IEEE Xplore.",
+  "status": "Envío nuevo cerrado / etapa final",
+  "url": "https://fie-conference.org/2026",
+  "entityUrl": "https://fie-conference.org/",
+  "notes": "Se conserva como oportunidad IEEE para seguimiento; la etapa de nuevas propuestas ya cerró."
+},
+{
+  "id": "award-qs-reimagine-2026",
+  "type": "award",
+  "name": "QS Reimagine Education Awards 2026",
+  "displayName": "QS Reimagine Education Awards",
+  "eventLocation": "Londres, Reino Unido / alcance global",
+  "eventDates": "Ceremonia: 7–8 diciembre 2026",
+  "deadline": "2026-07-31",
+  "deadlineLabel": "Cierre de postulaciones",
+  "quartile": "N/A",
+  "costValue": null,
+  "currency": "",
+  "cost": "Sin costo informado en la convocatoria pública",
+  "costBucket": "unknown",
+  "callTitle": "QS Reimagine Education Awards 2026",
+  "themeLine": "Innovación educativa, EdTech, empleabilidad e impacto institucional",
+  "topics": ["innovación educativa", "EdTech", "IA en educación", "sostenibilidad", "empleabilidad", "transformación institucional"],
+  "indexing": "Premio internacional QS",
+  "status": "Convocatoria abierta",
+  "url": "https://www.qs.com/conferences/reimagine/apply",
+  "entityUrl": "https://www.qs.com/conferences/reimagine",
+  "prize": "US$25,000 para el Global Education Award y US$25,000 en créditos cloud para el Global EdTech Award",
+  "eligibility": "Instituciones, organizaciones e innovadores con resultados medibles y potencial de impacto escalable",
+  "nomination": "Postulación directa del proyecto",
+  "notes": "15 categorías vinculadas con tecnología, pedagogía, sostenibilidad, competencias y transformación institucional."
+},
+{
+  "id": "award-bett-2027",
+  "type": "award",
+  "name": "Bett Awards 2027",
+  "displayName": "Bett Awards",
+  "eventLocation": "Londres, Reino Unido / alcance internacional",
+  "eventDates": "Ceremonia: 20 enero 2027",
+  "deadline": "2026-09-25",
+  "deadlineLabel": "Cierre de inscripciones",
+  "quartile": "N/A",
+  "costValue": 345,
+  "currency": "GBP",
+  "cost": "GBP 295 + VAT miembros BESA; GBP 345 + VAT no miembros",
+  "costBucket": "750",
+  "callTitle": "Bett Awards 2027 – Convocatoria de innovación EdTech",
+  "themeLine": "Productos, servicios e innovación tecnológica para educación",
+  "topics": ["EdTech", "tecnología educativa", "innovación educativa", "recursos digitales", "educación escolar"],
+  "indexing": "Premio internacional de tecnología educativa",
+  "status": "Convocatoria abierta",
+  "url": "https://bettawards.com/categories/",
+  "entityUrl": "https://bettawards.com/",
+  "prize": "Reconocimiento Bett y visibilidad internacional en el ecosistema EdTech",
+  "eligibility": "Organizaciones y productos o servicios disponibles para escuelas y centros educativos; requisitos específicos por categoría",
+  "nomination": "Inscripción directa por categoría",
+  "notes": "Las candidaturas pueden presentarse en más de una categoría con formularios adaptados a cada criterio."
+},
+{
+  "id": "award-unesco-al-fozan-2026",
+  "type": "award",
+  "name": "UNESCO–Al Fozan International Prize 2026",
+  "displayName": "UNESCO–Al Fozan International Prize",
+  "eventLocation": "UNESCO / alcance global",
+  "eventDates": "Tercera edición 2026",
+  "deadline": "2026-11-30",
+  "deadlineLabel": "Aplicación y nominación",
+  "quartile": "N/A",
+  "costValue": 0,
+  "currency": "USD",
+  "cost": "Sin costo de postulación",
+  "costBucket": "free",
+  "callTitle": "UNESCO–Al Fozan International Prize for Young Scientists in STEM",
+  "themeLine": "Investigación, educación, divulgación y cooperación internacional en STEM",
+  "topics": ["STEM", "educación científica", "investigación", "mujeres en STEM", "cooperación internacional"],
+  "indexing": "Premio internacional UNESCO",
+  "status": "Convocatoria abierta",
+  "url": "https://www.unesco.org/en/prizes/al-fozan/nomination-process",
+  "entityUrl": "https://www.unesco.org/en/prizes/al-fozan",
+  "prize": "US$50,000, medalla y diploma para cada uno de cinco laureados regionales",
+  "eligibility": "Jóvenes científicos con contribuciones destacadas en STEM; la candidatura requiere una entidad nominadora elegible",
+  "nomination": "No admite autonominación; pueden nominar universidades, gobiernos, Cátedras UNESCO y otras entidades autorizadas",
+  "notes": "La aplicación y la nominación deben completarse en inglés o francés."
+},
+{
+  "id": "award-oeglobal-2026",
+  "type": "award",
+  "name": "Open Education Awards for Excellence 2026",
+  "displayName": "Open Education Global",
+  "eventLocation": "Alcance global",
+  "eventDates": "Ganadores: 2 septiembre 2026; panel: 7–9 octubre 2026",
+  "deadline": "2026-06-22",
+  "deadlineLabel": "Nominaciones 2026",
+  "quartile": "N/A",
+  "costValue": 0,
+  "currency": "USD",
+  "cost": "Sin costo de nominación",
+  "costBucket": "free",
+  "callTitle": "Open Education Awards for Excellence 2026",
+  "themeLine": "Personas, activos y prácticas de educación abierta",
+  "topics": ["educación abierta", "REA", "prácticas abiertas", "recursos educativos abiertos", "liderazgo educativo"],
+  "indexing": "Reconocimiento internacional de Open Education Global",
+  "status": "Convocatoria 2026 cerrada / seguimiento de próxima edición",
+  "url": "https://awards.oeglobal.org/know/",
+  "entityUrl": "https://awards.oeglobal.org/",
+  "prize": "Reconocimiento internacional y difusión en la comunidad global de educación abierta",
+  "eligibility": "Personas, recursos y prácticas destacadas en educación abierta",
+  "nomination": "Nominación comunitaria en People in Open, What We Share o How We Share",
+  "notes": "Se mantiene en el tablero para preparar evidencias y monitorear la apertura del siguiente ciclo."
+},
+{
+  "id": "award-wise-2026-2027",
+  "type": "award",
+  "name": "WISE Prize for Education 2026–2027",
+  "displayName": "WISE Prize for Education",
+  "eventLocation": "Qatar Foundation / alcance global",
+  "eventDates": "Desarrollo de finalistas: enero–diciembre 2027",
+  "deadline": "2026-06-27",
+  "deadlineLabel": "Aplicaciones 2026–2027",
+  "quartile": "N/A",
+  "costValue": 0,
+  "currency": "USD",
+  "cost": "Sin costo informado",
+  "costBucket": "free",
+  "callTitle": "WISE Prize for Education 2026–2027",
+  "themeLine": "Soluciones educativas con impacto, viabilidad, escalabilidad y atención a poblaciones marginadas",
+  "topics": ["innovación educativa", "escalabilidad", "equidad", "MVP", "impacto educativo"],
+  "indexing": "Premio internacional WISE / Qatar Foundation",
+  "status": "Convocatoria cerrada / proceso de selección",
+  "url": "https://www.wise-qatar.org/innovation/wise-prize-for-education",
+  "entityUrl": "https://www.wise-qatar.org/",
+  "prize": "Cada finalista recibe US$100,000–125,000 para desarrollo; los tres ganadores comparten un fondo de US$1 millón",
+  "eligibility": "Organizaciones legalmente registradas con una solución educativa probada y un MVP adaptable o escalable",
+  "nomination": "Aplicación directa de la organización",
+  "notes": "El ciclo 2026–2027 cerró el 27 de junio de 2026; útil para monitorear futuras ediciones."
+},
+{
+  "id": "award-unesco-ict-education-2026",
+  "type": "award",
+  "name": "UNESCO ICT in Education Prize 2026",
+  "displayName": "UNESCO ICT in Education Prize",
+  "eventLocation": "UNESCO / alcance global",
+  "eventDates": "Ceremonia: 9 septiembre 2026",
+  "deadline": "2026-05-29",
+  "deadlineLabel": "Nominaciones 2026",
+  "quartile": "N/A",
+  "costValue": 0,
+  "currency": "USD",
+  "cost": "Sin costo de postulación",
+  "costBucket": "free",
+  "callTitle": "Reimagining creativity and critical thinking with artificial intelligence",
+  "themeLine": "IA, creatividad, pensamiento crítico y agencia humana en educación",
+  "topics": ["IA en educación", "pensamiento crítico", "creatividad", "ética", "agencia humana"],
+  "indexing": "Premio internacional UNESCO",
+  "status": "Convocatoria 2026 cerrada",
+  "url": "https://www.unesco.org/en/prizes/ict-education",
+  "entityUrl": "https://www.unesco.org/en/prizes/ict-education",
+  "prize": "US$25,000, diploma y reconocimiento internacional para cada ganador",
+  "eligibility": "Individuos, instituciones, ONG u otras entidades con proyectos implementados durante al menos un año",
+  "nomination": "Requiere nominación mediante Comisión Nacional UNESCO o una ONG en asociación oficial",
+  "notes": "Se conserva para anticipar la próxima edición y preparar evidencia de impacto."
+},
+{
+  "id": "award-unesco-girls-women-education-2026",
+  "type": "award",
+  "name": "UNESCO Prize for Girls’ and Women’s Education 2026",
+  "displayName": "UNESCO Prize for Girls’ and Women’s Education",
+  "eventLocation": "UNESCO / alcance global",
+  "eventDates": "Ceremonia: 9 octubre 2026",
+  "deadline": "2026-05-26",
+  "deadlineLabel": "Nominaciones 2026",
+  "quartile": "N/A",
+  "costValue": 0,
+  "currency": "USD",
+  "cost": "Sin costo de postulación",
+  "costBucket": "free",
+  "callTitle": "UNESCO Prize for Girls’ and Women’s Education 2026",
+  "themeLine": "Prácticas innovadoras para avanzar la educación de niñas y mujeres",
+  "topics": ["educación de mujeres", "equidad de género", "inclusión", "STEM", "ODS 4", "ODS 5"],
+  "indexing": "Premio internacional UNESCO",
+  "status": "Convocatoria 2026 cerrada",
+  "url": "https://www.unesco.org/en/prizes/girls-womens-education",
+  "entityUrl": "https://www.unesco.org/en/prizes/girls-womens-education",
+  "prize": "US$50,000 para cada uno de dos laureados",
+  "eligibility": "Proyectos establecidos durante al menos dos años, replicables, escalables y con resultados en educación de niñas y mujeres",
+  "nomination": "No admite autonominación; postulan Estados Miembros u ONG en asociación oficial con UNESCO",
+  "notes": "Convocatoria anual; el registro permite preparar la nominación institucional del próximo ciclo."
+},
+{
+  "id": "award-unesco-hamdan-2025-2026",
+  "type": "award",
+  "name": "UNESCO–Hamdan Prize for Teacher Development 2025–2026",
+  "displayName": "UNESCO–Hamdan Prize for Teacher Development",
+  "eventLocation": "UNESCO / alcance global",
+  "eventDates": "Anuncio y ceremonia: 5 octubre 2026",
+  "deadline": "2026-01-31",
+  "deadlineLabel": "Aplicaciones 2025–2026",
+  "quartile": "N/A",
+  "costValue": 0,
+  "currency": "USD",
+  "cost": "Sin costo de postulación",
+  "costBucket": "free",
+  "callTitle": "UNESCO–Hamdan Prize for Teacher Development",
+  "themeLine": "Desarrollo docente y mejora de la enseñanza y el aprendizaje",
+  "topics": ["formación docente", "desarrollo profesional", "calidad educativa", "innovación pedagógica"],
+  "indexing": "Premio internacional UNESCO",
+  "status": "Convocatoria 2025–2026 cerrada",
+  "url": "https://www.unesco.org/en/prizes/teacher-development",
+  "entityUrl": "https://www.unesco.org/en/prizes/teacher-development",
+  "prize": "US$100,000 y certificado para cada uno de tres proyectos laureados",
+  "eligibility": "Instituciones, organizaciones o proyectos con resultados sobresalientes en desarrollo docente",
+  "nomination": "Aplicación y nominación según las reglas del ciclo bienal",
+  "notes": "Premio bienal; se conserva para seguimiento del próximo ciclo."
+},
+  // IEEE_EDUCATION_CONFERENCES_START
+  {
+    "id": "ieee-edunine-2027",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE EDUNINE 2027 – World Engineering Education Conference",
+    "displayName": "IEEE EDUNINE 2027",
+    "eventLocation": "Santa Cruz de la Sierra, Bolivia",
+    "eventDates": "28 febrero–3 marzo 2027",
+    "deadline": "2026-08-15",
+    "deadlineLabel": "Extended paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Redefining Learning and Research in the Human–AI Partnership Era",
+    "themeLine": "Educación en ingeniería y tecnología, IA, inclusión y aprendizaje híbrido",
+    "topics": [
+      "educación en ingeniería",
+      "IA en educación",
+      "aprendizaje híbrido",
+      "inclusión",
+      "curriculum",
+      "innovación educativa"
+    ],
+    "indexing": "Trabajos aceptados y presentados previstos para IEEE Xplore, sujetos a requisitos editoriales",
+    "sponsorship": "Financiado por IEEE Education Society",
+    "status": "Call activo",
+    "url": "https://ieee-edusociety.org/post/edunine-2027-call-papers",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/ieee-world-engineering-education-conference-2027",
+    "notes": "Conferencia insignia de IEEE Education Society para la Región 9. Fecha extendida."
+  },
+  {
+    "id": "ieee-educon-2027",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE EDUCON 2027 – Global Engineering Education Conference",
+    "displayName": "IEEE EDUCON 2027",
+    "eventLocation": "Timișoara, Rumania",
+    "eventDates": "6–9 abril 2027",
+    "deadline": "2026-09-30",
+    "deadlineLabel": "Abstract paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "IEEE Global Engineering Education Conference 2027",
+    "themeLine": "Educación en ingeniería, transformación digital, IA y liderazgo ético",
+    "topics": [
+      "educación en ingeniería",
+      "IA en educación",
+      "transformación digital",
+      "ética",
+      "innovación educativa",
+      "educación superior"
+    ],
+    "indexing": "Proceedings IEEE; publicación prevista en IEEE Xplore sujeta a requisitos editoriales",
+    "sponsorship": "Conferencia insignia de IEEE Education Society",
+    "status": "Call activo",
+    "url": "https://ieee-edusociety.org/post/announcement/ieee-democon-2026-conference-and-summer-school-concludes-timisoara",
+    "entityUrl": "https://ieee-edusociety.org/conferences/educon/about-educon",
+    "notes": "El anuncio oficial de IEEE Education Society informa el plazo del 30 de septiembre de 2026."
+  },
+  {
+    "id": "ieee-tale-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE TALE 2026 – International Conference on Teaching, Assessment, and Learning for Engineering",
+    "displayName": "IEEE TALE 2026",
+    "eventLocation": "Pattaya, Tailandia",
+    "eventDates": "2–4 diciembre 2026",
+    "deadline": "2026-07-26",
+    "deadlineLabel": "Extended paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "AI-Augmented Learning: Redefining the Future of Engineering & Technology Education",
+    "themeLine": "IA generativa, evaluación, STEM, aprendizaje híbrido e inmersivo",
+    "topics": [
+      "IA en educación",
+      "evaluación educativa",
+      "STEM",
+      "educación en ingeniería",
+      "aprendizaje híbrido",
+      "microcredenciales",
+      "VR/AR"
+    ],
+    "indexing": "Proceedings IEEE; artículos aceptados y presentados destinados a IEEE Xplore",
+    "sponsorship": "Financiado por IEEE Education Society",
+    "status": "Call cerrado recientemente",
+    "url": "https://tale-conference.org/2026",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/international-conference-teaching-assessment-and-learning-engineers-2026",
+    "notes": "Conferencia insignia de IEEE Education Society para Asia-Pacífico."
+  },
+  {
+    "id": "ieee-fie-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE FIE 2026 – Frontiers in Education Conference",
+    "displayName": "IEEE FIE 2026",
+    "eventLocation": "Paphos, Chipre",
+    "eventDates": "11–14 octubre 2026",
+    "deadline": "2026-02-23",
+    "deadlineLabel": "Alternative session proposal deadline",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Engineering and Computing Education in the Large Language Model Era",
+    "themeLine": "Educación en ingeniería y computación en la era de los LLM",
+    "topics": [
+      "educación en ingeniería",
+      "educación en computación",
+      "LLM",
+      "IA generativa",
+      "evaluación educativa",
+      "innovación pedagógica"
+    ],
+    "indexing": "Papers aceptados y presentados publicados en proceedings e IEEE Xplore",
+    "sponsorship": "Copatrocinado por IEEE Education Society, IEEE Computer Society y ASEE",
+    "status": "Call cerrado",
+    "url": "https://fie-conference.org/2026",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/ieee-frontiers-education-conference-2026",
+    "notes": "El plazo de cámara final fue ampliado al 15 de agosto de 2026; no corresponde a nuevas propuestas."
+  },
+  {
+    "id": "ieee-icelie-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE ICELIE 2026 – International Conference on E-Learning in Industrial Electronics",
+    "displayName": "IEEE ICELIE 2026",
+    "eventLocation": "Doha, Catar / híbrido",
+    "eventDates": "18–21 octubre 2026",
+    "deadline": "2026-07-31",
+    "deadlineLabel": "Regular paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Registro conjunto con IECON 2026; consultar tarifa",
+    "costBucket": "unknown",
+    "callTitle": "E-Learning and Educational Technologies for Industrial Electronics",
+    "themeLine": "IA educativa, laboratorios remotos, VR, plataformas adaptativas y OER",
+    "topics": [
+      "IA en educación",
+      "laboratorios remotos",
+      "VR/AR",
+      "aprendizaje adaptativo",
+      "educación abierta",
+      "e-learning",
+      "evaluación educativa"
+    ],
+    "indexing": "Todos los artículos aceptados se publicarán en IEEE Xplore",
+    "sponsorship": "IEEE Industrial Electronics Society",
+    "status": "Call activo",
+    "url": "https://icelie2026.ieee-ies.org/for_authors/index.html",
+    "entityUrl": "https://icelie2026.ieee-ies.org/",
+    "notes": "También acepta trabajos de sesiones especiales hasta el 15 de agosto de 2026."
+  },
+  {
+    "id": "ieee-ieir-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE IEIR 2026 – International Conference on Intelligent Education and Intelligent Research",
+    "displayName": "IEEE IEIR 2026",
+    "eventLocation": "Kuala Lumpur, Malasia",
+    "eventDates": "4–7 noviembre 2026",
+    "deadline": "2026-07-31",
+    "deadlineLabel": "Paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Intelligent Education and Intelligent Research",
+    "themeLine": "Sinergia humano–IA en educación e investigación",
+    "topics": [
+      "IA en educación",
+      "investigación inteligente",
+      "aprendizaje personalizado",
+      "ética de IA",
+      "educación superior"
+    ],
+    "indexing": "Evento técnicamente copatrocinado por IEEE; verificar inclusión final en IEEE Xplore",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Call activo",
+    "url": "https://ieee-edusociety.org/event/conference/2026-international-conference-intelligent-education-and-intelligent-research",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-international-conference-intelligent-education-and-intelligent-research",
+    "notes": "La ficha oficial presenta un rango de fechas inconsistente; se muestra el periodo de noviembre de 2026 indicado por el evento."
+  },
+  {
+    "id": "ieee-asiaedu-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE AsiaEdu 2026 – Asia Conference on Education Technology",
+    "displayName": "IEEE AsiaEdu 2026",
+    "eventLocation": "Tokio, Japón",
+    "eventDates": "14–18 noviembre 2026",
+    "deadline": "2026-07-31",
+    "deadlineLabel": "Paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Asia Conference on Education Technology",
+    "themeLine": "Tecnología educativa, innovación docente y colaboración internacional",
+    "topics": [
+      "tecnología educativa",
+      "innovación educativa",
+      "educación superior",
+      "aprendizaje digital",
+      "colaboración internacional"
+    ],
+    "indexing": "Evento técnicamente copatrocinado por IEEE; verificar requisitos de IEEE Xplore",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Call activo",
+    "url": "https://ieee-edusociety.org/event/conference/2026-asia-conference-education-technology",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-asia-conference-education-technology",
+    "notes": "Consultar en el sitio del evento las modalidades específicas de trabajo."
+  },
+  {
+    "id": "ieee-etcm-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE ETCM 2026 – Tenth Ecuador Technical Chapters Meeting",
+    "displayName": "IEEE ETCM 2026",
+    "eventLocation": "Guayaquil, Ecuador / híbrido",
+    "eventDates": "22–24 octubre 2026",
+    "deadline": "2026-05-10",
+    "deadlineLabel": "Full paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Engineering, Technology and Applied Science",
+    "themeLine": "Ingeniería, tecnologías emergentes y aplicaciones educativas interdisciplinarias",
+    "topics": [
+      "tecnologías emergentes",
+      "IA aplicada",
+      "educación en ingeniería",
+      "innovación tecnológica",
+      "STEM"
+    ],
+    "indexing": "Artículos aceptados y presentados enviados a IEEE Xplore; ediciones previas indexadas en Scopus",
+    "sponsorship": "IEEE Ecuador Section; copatrocinio institucional ITB–UBE",
+    "status": "Call cerrado",
+    "url": "https://attend.ieee.org/etcm-2026/",
+    "entityUrl": "https://events.vtools.ieee.org/m/568074",
+    "notes": "Conferencia interdisciplinaria incluida por su vínculo con IEEE Education Society y líneas de educación tecnológica."
+  },
+  {
+    "id": "ieee-samyrad-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE SAMYRAD 2026 – Smart Algorithms & Models: Your Reach to Advanced Dialogues",
+    "displayName": "IEEE SAMYRAD 2026",
+    "eventLocation": "Sevilla, España",
+    "eventDates": "5–6 octubre 2026",
+    "deadline": "2026-07-15",
+    "deadlineLabel": "Paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Smart Algorithms & Models: Your Reach to Advanced Dialogues",
+    "themeLine": "Modelos inteligentes, IA, innovación y diálogos interdisciplinarios",
+    "topics": [
+      "inteligencia artificial",
+      "modelos inteligentes",
+      "innovación educativa",
+      "analítica",
+      "tecnologías emergentes"
+    ],
+    "indexing": "Evento técnicamente copatrocinado por IEEE Education Society; verificar requisitos de publicación",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Call cerrado recientemente",
+    "url": "https://www.samyrad.com",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-smart-algorithms-models-your-reach-advanced-dialogues",
+    "notes": "Incluido por su relación con tecnologías emergentes, IA y aplicaciones educativas."
+  },
+  {
+    "id": "ieee-icacit-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE ICACIT 2026 – International Symposium on Accreditation of Engineering and Computing Education",
+    "displayName": "IEEE ICACIT 2026",
+    "eventLocation": "Santiago de Chile, Chile",
+    "eventDates": "21–23 octubre 2026",
+    "deadline": "2026-06-15",
+    "deadlineLabel": "Paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Accreditation of Engineering and Computing Education",
+    "themeLine": "Acreditación, aseguramiento de la calidad y educación en ingeniería y computación",
+    "topics": [
+      "acreditación",
+      "calidad educativa",
+      "educación en ingeniería",
+      "educación en computación",
+      "curriculum",
+      "evaluación educativa"
+    ],
+    "indexing": "Evento técnicamente copatrocinado por IEEE Education Society",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Call cerrado",
+    "url": "https://ieee-edusociety.org/event/conference/2026-international-symposium-accreditation-engineering-and-computing-education",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-international-symposium-accreditation-engineering-and-computing-education",
+    "notes": "La ficha de IEEE muestra una inconsistencia al asociar Santiago de Chile con Perú; se conserva la ciudad y país geográficamente correspondientes."
+  },
+  {
+    "id": "ieee-icet-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE ICET 2026 – 6th International Conference on Educational Technology",
+    "displayName": "IEEE ICET 2026",
+    "eventLocation": "Wuhan, China",
+    "eventDates": "23–26 octubre 2026",
+    "deadline": "2026-05-20",
+    "deadlineLabel": "Paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "International Conference on Educational Technology",
+    "themeLine": "Tecnología educativa, aprendizaje digital y pedagogías emergentes",
+    "topics": [
+      "tecnología educativa",
+      "aprendizaje digital",
+      "IA en educación",
+      "pedagogías emergentes",
+      "diseño instruccional"
+    ],
+    "indexing": "Evento técnicamente copatrocinado por IEEE Education Society; verificar inclusión en IEEE Xplore",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Call cerrado",
+    "url": "https://ieee-edusociety.org/event/conference/2026-6th-international-conference-educational-technology",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-6th-international-conference-educational-technology",
+    "notes": "Seguimiento recomendado para la edición 2027."
+  },
+  {
+    "id": "ieee-icdle-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE ICDLE 2026 – International Conference on Distance Learning and Education",
+    "displayName": "IEEE ICDLE 2026",
+    "eventLocation": "Barcelona, España",
+    "eventDates": "16–18 septiembre 2026",
+    "deadline": "2026-04-10",
+    "deadlineLabel": "Paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Distance Education and Learning",
+    "themeLine": "Educación a distancia, e-learning, colaboración y aprendizaje digital",
+    "topics": [
+      "educación a distancia",
+      "e-learning",
+      "aprendizaje digital",
+      "diseño instruccional",
+      "educación abierta"
+    ],
+    "indexing": "Evento técnicamente copatrocinado por IEEE Education Society; verificar publicación final",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Call cerrado",
+    "url": "https://ieee-edusociety.org/event/conference/2026-international-conference-distance-education-and-learning",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-international-conference-distance-education-and-learning",
+    "notes": "La página de IEEE usa ICDEL en el encabezado, mientras la descripción identifica ICDLE 2026."
+  },
+  {
+    "id": "ieee-waie-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE WAIE 2026 – International Workshop on Artificial Intelligence and Education",
+    "displayName": "IEEE WAIE 2026",
+    "eventLocation": "Sapporo, Japón",
+    "eventDates": "26–28 septiembre 2026",
+    "deadline": "2026-04-05",
+    "deadlineLabel": "Paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Artificial Intelligence and Education",
+    "themeLine": "IA aplicada a la enseñanza, aprendizaje inteligente y analítica educativa",
+    "topics": [
+      "IA en educación",
+      "aprendizaje inteligente",
+      "learning analytics",
+      "tutoría inteligente",
+      "personalización"
+    ],
+    "indexing": "Evento técnicamente copatrocinado por IEEE Education Society; verificar requisitos de publicación",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Call cerrado",
+    "url": "https://ieee-edusociety.org/event/conference/2026-international-workshop-artificial-intelligence-and-education",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-international-workshop-artificial-intelligence-and-education",
+    "notes": "Aunque se denomina workshop, opera como encuentro internacional con trabajos revisados."
+  },
+  {
+    "id": "ieee-iccse-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE ICCSE 2026 – 20th International Conference on Computer Science and Education",
+    "displayName": "IEEE ICCSE 2026",
+    "eventLocation": "Budapest, Hungría",
+    "eventDates": "21–25 julio 2026",
+    "deadline": "2026-05-15",
+    "deadlineLabel": "Paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Computer Science and Education",
+    "themeLine": "Educación en computación, IA, tecnología educativa y formación profesional",
+    "topics": [
+      "educación en computación",
+      "IA en educación",
+      "tecnología educativa",
+      "curriculum",
+      "STEM"
+    ],
+    "indexing": "Evento técnicamente copatrocinado por IEEE Education Society",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Evento y call concluidos",
+    "url": "https://ieee-edusociety.org/event/conference/2026-20th-international-conference-computer-science-and-education",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-20th-international-conference-computer-science-and-education",
+    "notes": "Se conserva para referencia y seguimiento de la edición 2027."
+  },
+  {
+    "id": "ieee-istemed-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE iSTEM-Ed 2026 – 11th International STEM Education Conference",
+    "displayName": "IEEE iSTEM-Ed 2026",
+    "eventLocation": "Chiang Mai, Tailandia",
+    "eventDates": "15–17 julio 2026",
+    "deadline": "2026-03-13",
+    "deadlineLabel": "Paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Driving the Future Through Integrative STEM for Sustainable Innovation",
+    "themeLine": "Educación STEM integrada, sostenibilidad e innovación pedagógica",
+    "topics": [
+      "STEM",
+      "sostenibilidad",
+      "innovación educativa",
+      "educación en ingeniería",
+      "robótica educativa"
+    ],
+    "indexing": "Evento técnicamente copatrocinado por IEEE Education Society",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Evento y call concluidos",
+    "url": "https://ieee-edusociety.org/event/conference/2026-11th-international-stem-education-conference",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-11th-international-stem-education-conference",
+    "notes": "Se conserva para seguimiento del siguiente ciclo."
+  },
+  {
+    "id": "ieee-taee-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE TAEE 2026 – XVII Congreso Internacional Tecnología, Aprendizaje y Enseñanza de la Electrónica",
+    "displayName": "IEEE TAEE 2026",
+    "eventLocation": "Santander, España",
+    "eventDates": "1–3 julio 2026",
+    "deadline": "2026-04-29",
+    "deadlineLabel": "Paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Tecnología, Aprendizaje y Enseñanza de la Electrónica",
+    "themeLine": "Enseñanza de electrónica, laboratorios, competencias y educación en ingeniería",
+    "topics": [
+      "educación en electrónica",
+      "laboratorios remotos",
+      "educación en ingeniería",
+      "competencias",
+      "tecnología educativa"
+    ],
+    "indexing": "Evento técnicamente copatrocinado por IEEE Education Society",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Evento y call concluidos",
+    "url": "https://ieee-edusociety.org/event/conference/2026-xvii-congreso-internacional-tecnologia-aprendizaje-y-ensenanza-de-la",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-xvii-congreso-internacional-tecnologia-aprendizaje-y-ensenanza-de-la",
+    "notes": "Conferencia iberoamericana especializada en educación electrónica."
+  },
+  {
+    "id": "ieee-democon-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE DEMOcon 2026 – Digital Education and MOOCs Conference",
+    "displayName": "IEEE DEMOcon 2026",
+    "eventLocation": "Timișoara, Rumania / híbrido",
+    "eventDates": "24–26 junio 2026",
+    "deadline": "2026-02-28",
+    "deadlineLabel": "Submission deadline",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Digital Education, Open Education and MOOCs",
+    "themeLine": "Educación digital, educación abierta, MOOCs y aprendizaje combinado",
+    "topics": [
+      "educación digital",
+      "MOOCs",
+      "educación abierta",
+      "aprendizaje híbrido",
+      "e-learning",
+      "OER"
+    ],
+    "indexing": "Proceedings IEEE; legado de IEEE Learning with MOOCs",
+    "sponsorship": "Financiado por IEEE Education Society",
+    "status": "Evento y call concluidos",
+    "url": "https://democon-conference.org/2026",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/ieee-democon-digital-education-and-moocs-conference",
+    "notes": "Desde 2026 integra el legado de LWMOOCs y EMOOCs."
+  },
+  {
+    "id": "ieee-itet-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE ITET 2026 – International Conference on Information Technology and Education Technology",
+    "displayName": "IEEE ITET 2026",
+    "eventLocation": "Hiroshima, Japón",
+    "eventDates": "5–7 junio 2026",
+    "deadline": "2026-02-10",
+    "deadlineLabel": "Paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Information Technology and Education Technology",
+    "themeLine": "Tecnologías de información aplicadas a la enseñanza y pedagogías modernas",
+    "topics": [
+      "tecnología educativa",
+      "tecnologías de información",
+      "aprendizaje digital",
+      "innovación docente",
+      "pedagogías emergentes"
+    ],
+    "indexing": "Evento copatrocinado por IEEE y Hiroshima City University",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Evento y call concluidos",
+    "url": "https://ieee-edusociety.org/event/conference/2026-7th-international-conference-information-technology-and-education-technology",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-7th-international-conference-information-technology-and-education-technology",
+    "notes": "Se conserva para seguimiento del siguiente ciclo."
+  },
+  {
+    "id": "ieee-tiletec-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE TILE-TEC 2026 – UK-China Teaching, Learning, and Educational Technology Conference",
+    "displayName": "IEEE TILE-TEC 2026",
+    "eventLocation": "Chengdu, China",
+    "eventDates": "22–24 mayo 2026",
+    "deadline": "2026-03-22",
+    "deadlineLabel": "Paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Generative AI and Transnational Higher Education",
+    "themeLine": "IA generativa, educación transnacional, integridad y transformación institucional",
+    "topics": [
+      "IA generativa",
+      "educación transnacional",
+      "integridad académica",
+      "educación superior",
+      "tecnología educativa"
+    ],
+    "indexing": "Evento técnicamente copatrocinado por IEEE Education Society",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Evento y call concluidos",
+    "url": "https://ieee-edusociety.org/event/conference/2026-4th-uk-china-teaching-learning-and-educational-technology",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-4th-uk-china-teaching-learning-and-educational-technology",
+    "notes": "Se conserva para referencia del siguiente ciclo."
+  },
+  {
+    "id": "ieee-icett-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE ICETT 2026 – International Conference on Education and Training Technologies",
+    "displayName": "IEEE ICETT 2026",
+    "eventLocation": "Seúl, Corea del Sur",
+    "eventDates": "22–24 mayo 2026",
+    "deadline": "2026-03-10",
+    "deadlineLabel": "Paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Education and Training Technologies",
+    "themeLine": "Tecnologías para educación y capacitación, innovación y aprendizaje digital",
+    "topics": [
+      "tecnología educativa",
+      "capacitación",
+      "aprendizaje digital",
+      "innovación educativa",
+      "diseño instruccional"
+    ],
+    "indexing": "Evento técnicamente copatrocinado por IEEE Education Society",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Evento y call concluidos",
+    "url": "https://ieee-edusociety.org/event/conference/2026-12th-international-conference-education-and-training-technologies",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-12th-international-conference-education-and-training-technologies",
+    "notes": "Se conserva para seguimiento del siguiente ciclo."
+  },
+  {
+    "id": "ieee-ithet-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE ITHET 2026 – International Conference on Information Technology Based Higher Education and Training",
+    "displayName": "IEEE ITHET 2026",
+    "eventLocation": "Lillehammer, Noruega",
+    "eventDates": "20–22 mayo 2026",
+    "deadline": "2026-03-31",
+    "deadlineLabel": "Paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Information Technology Based Higher Education and Training",
+    "themeLine": "Educación superior basada en tecnologías de información y capacitación",
+    "topics": [
+      "educación superior",
+      "tecnologías de información",
+      "capacitación",
+      "e-learning",
+      "innovación educativa"
+    ],
+    "indexing": "Evento técnicamente copatrocinado por IEEE Education Society",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Evento y call concluidos",
+    "url": "https://ieee-edusociety.org/event/conference/2026-22nd-international-conference-information-technology-based-higher-education",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-22nd-international-conference-information-technology-based-higher-education",
+    "notes": "Se conserva para seguimiento del siguiente ciclo."
+  },
+  {
+    "id": "ieee-educon-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE EDUCON 2026 – Global Engineering Education Conference",
+    "displayName": "IEEE EDUCON 2026",
+    "eventLocation": "El Cairo, Egipto",
+    "eventDates": "27–30 abril 2026",
+    "deadline": "2025-10-20",
+    "deadlineLabel": "Extended paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Human-centered Engineering Education",
+    "themeLine": "Innovación sostenible, liderazgo ético, IA y transformación digital",
+    "topics": [
+      "educación en ingeniería",
+      "IA en educación",
+      "ética",
+      "sostenibilidad",
+      "transformación digital"
+    ],
+    "indexing": "Proceedings IEEE; enviados a IEEE Xplore",
+    "sponsorship": "Financiado por IEEE Education Society",
+    "status": "Evento y call concluidos",
+    "url": "https://2026.ieee-educon.org/",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/ieee-global-engineering-education-conference-2026",
+    "notes": "Conferencia insignia de IEEE Education Society para Región 8."
+  },
+  {
+    "id": "ieee-iciet-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE ICIET 2026 – International Conference on Information and Education Technology",
+    "displayName": "IEEE ICIET 2026",
+    "eventLocation": "Koriyama, Japón",
+    "eventDates": "17–19 abril 2026",
+    "deadline": "2025-11-10",
+    "deadlineLabel": "Paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Information and Education Technology",
+    "themeLine": "Tecnología de información, educación digital e innovación pedagógica",
+    "topics": [
+      "tecnología educativa",
+      "tecnologías de información",
+      "aprendizaje digital",
+      "IA en educación",
+      "innovación pedagógica"
+    ],
+    "indexing": "Copatrocinado por IEEE y Nihon University; verificar publicación final",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Evento y call concluidos",
+    "url": "https://ieee-edusociety.org/event/conference/2026-14th-international-conference-information-and-education-technology",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-14th-international-conference-information-and-education-technology",
+    "notes": "Se conserva para seguimiento de futuras ediciones."
+  },
+  {
+    "id": "ieee-cste-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE CSTE 2026 – International Conference on Computer Science and Technologies in Education",
+    "displayName": "IEEE CSTE 2026",
+    "eventLocation": "Wuhan, China",
+    "eventDates": "17–19 abril 2026",
+    "deadline": "2026-02-10",
+    "deadlineLabel": "Paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Computer Science and Technologies in Education",
+    "themeLine": "Ciencias de la computación, tecnologías educativas y mejores prácticas",
+    "topics": [
+      "educación en computación",
+      "tecnología educativa",
+      "IA en educación",
+      "STEM",
+      "innovación educativa"
+    ],
+    "indexing": "Evento técnicamente copatrocinado por IEEE Education Society",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Evento y call concluidos",
+    "url": "https://ieee-edusociety.org/event/conference/2026-8th-international-conference-computer-science-and-technologies-education",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-8th-international-conference-computer-science-and-technologies-education",
+    "notes": "Se conserva para seguimiento de futuras ediciones."
+  },
+  {
+    "id": "ieee-ic4e-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE IC4E 2026 – International Conference on E-Education, E-Business, E-Management and E-Learning",
+    "displayName": "IEEE IC4E 2026",
+    "eventLocation": "Fukuoka, Japón",
+    "eventDates": "1–4 abril 2026",
+    "deadline": "2025-11-10",
+    "deadlineLabel": "Paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Innovating E-Systems for a Smarter Future",
+    "themeLine": "E-education, e-learning, sistemas digitales, nube e IA",
+    "topics": [
+      "e-learning",
+      "e-education",
+      "IA en educación",
+      "cloud learning",
+      "innovación digital"
+    ],
+    "indexing": "Evento técnicamente copatrocinado por IEEE Education Society",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Evento y call concluidos",
+    "url": "https://ieee-edusociety.org/event/conference/2026-17th-international-conference-e-education-e-business-e-management-and-e",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-17th-international-conference-e-education-e-business-e-management-and-e",
+    "notes": "Incluido por su línea específica de e-education y e-learning."
+  },
+  {
+    "id": "ieee-iceit-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE ICEIT 2026 – International Conference on Educational and Information Technology",
+    "displayName": "IEEE ICEIT 2026",
+    "eventLocation": "Xi'an, China",
+    "eventDates": "27–29 marzo 2026",
+    "deadline": "2026-02-15",
+    "deadlineLabel": "Paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Educational and Information Technology",
+    "themeLine": "Tecnología educativa e informacional para desafíos multidisciplinarios",
+    "topics": [
+      "tecnología educativa",
+      "tecnologías de información",
+      "IA en educación",
+      "aprendizaje digital",
+      "innovación educativa"
+    ],
+    "indexing": "Evento técnicamente copatrocinado por IEEE Education Society",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Evento y call concluidos",
+    "url": "https://ieee-edusociety.org/event/conference/2026-15th-international-conference-educational-and-information-technology",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-15th-international-conference-educational-and-information-technology",
+    "notes": "Se conserva para seguimiento del siguiente ciclo."
+  },
+  {
+    "id": "ieee-isec-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE ISEC 2026 – Integrated STEM Education Conference",
+    "displayName": "IEEE ISEC 2026",
+    "eventLocation": "Princeton, Nueva Jersey, Estados Unidos / híbrido",
+    "eventDates": "14 marzo 2026",
+    "deadline": "2026-01-30",
+    "deadlineLabel": "Full/WIP papers and poster abstracts",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Integrated STEM Education Conference",
+    "themeLine": "Enfoques integrados de ciencia, matemáticas, tecnología e ingeniería",
+    "topics": [
+      "STEM",
+      "educación en ingeniería",
+      "K-12",
+      "robótica educativa",
+      "aprendizaje basado en diseño"
+    ],
+    "indexing": "Evento técnicamente copatrocinado por IEEE Education Society",
+    "sponsorship": "Técnicamente copatrocinado por IEEE Education Society",
+    "status": "Evento y call concluidos",
+    "url": "https://ewh.ieee.org/conf/stem/author.html",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/2026-ieee-integrated-stem-education-conference",
+    "notes": "Incluye full papers, WIP, posters K-12 y workshops."
+  },
+  {
+    "id": "ieee-edunine-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE EDUNINE 2026 – World Engineering Education Conference",
+    "displayName": "IEEE EDUNINE 2026",
+    "eventLocation": "Ciudad de México, México / híbrido",
+    "eventDates": "8–11 marzo 2026",
+    "deadline": "2025-11-30",
+    "deadlineLabel": "Extended paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Engineering and Computer Technology as Artificial Intelligence Turns into Reality",
+    "themeLine": "Educación en ingeniería, computación, IA e innovación inclusiva",
+    "topics": [
+      "educación en ingeniería",
+      "educación en computación",
+      "IA en educación",
+      "inclusión",
+      "innovación educativa"
+    ],
+    "indexing": "Artículos aceptados incluidos en IEEE Xplore",
+    "sponsorship": "Financiado por IEEE Education Society",
+    "status": "Evento y call concluidos",
+    "url": "https://ieee-edusociety.org/post/announcement/edunine-2026-call-papers",
+    "entityUrl": "https://ieee-edusociety.org/event/conference/ieee-world-engineering-education-conference-2026",
+    "notes": "Conferencia insignia de IEEE Education Society para Latinoamérica."
+  },
+  {
+    "id": "ieee-icalt-2026",
+    "type": "conference",
+    "ieee": true,
+    "name": "IEEE ICALT 2026 – International Conference on Advanced Learning Technologies",
+    "displayName": "IEEE ICALT 2026",
+    "eventLocation": "Hưng Yên, Vietnam / participación en línea",
+    "eventDates": "6–9 julio 2026",
+    "deadline": "2026-02-06",
+    "deadlineLabel": "Extended paper submission",
+    "quartile": "N/A",
+    "costValue": null,
+    "currency": "",
+    "cost": "Consultar tarifa de inscripción",
+    "costBucket": "unknown",
+    "callTitle": "Advanced Learning Technologies and Technology-Enhanced Learning",
+    "themeLine": "Aprendizaje abierto, adaptativo, móvil, analítica, IA, XR y evaluación",
+    "topics": [
+      "learning analytics",
+      "IA en educación",
+      "aprendizaje adaptativo",
+      "educación abierta",
+      "VR/AR",
+      "CSCL",
+      "evaluación educativa"
+    ],
+    "indexing": "Proceedings de IEEE Computer Society; disponibles para socios de indexación como Scopus, EI y CPCI",
+    "sponsorship": "IEEE Computer Society Technical Community on Learning Technology",
+    "status": "Evento y call concluidos",
+    "url": "https://tc.computer.org/tclt/icalt-2026/",
+    "entityUrl": "https://tc.computer.org/tclt/icalt-2026/",
+    "notes": "Conferencia central de IEEE sobre tecnologías avanzadas para el aprendizaje."
+  }
+  // IEEE_EDUCATION_CONFERENCES_END
+
+];
+
+DATA = EMBEDDED_DATA;
+
+document.getElementById('orcid').href = ORCID_URL;
+document.getElementById('linkedin').href = LINKEDIN_URL;
+document.getElementById('emailBtn').href = EMAIL_URL;
+
+function getTheme() {
+  return document.documentElement.getAttribute('data-theme') || 'light';
+}
+
+function applySavedTheme() {
+  const t = localStorage.getItem('scopusCallsTheme') || 'light';
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('themeToggle').textContent = t === 'dark' ? '☀️ Fondo claro' : '🌙 Fondo oscuro';
+}
+
+function toggleTheme() {
+  const next = getTheme() === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('scopusCallsTheme', next);
+  applySavedTheme();
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, m => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+  }[m]));
+}
+
+function daysTo(dateStr) {
+  if (!dateStr) return null;
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const d = new Date(dateStr + 'T00:00:00');
+  return Math.ceil((d - today) / 86400000);
+}
+
+function withinWindow(r) {
+  const d = daysTo(r.deadline);
+  const f = document.getElementById('deadlineFilter').value;
+
+  if (f === 'all') {
+    return true;
+  }
+
+  if (f === 'continuous') {
+    return d === null;
+  }
+
+  if (d === null) {
+    return false;
+  }
+
+  return d >= 0 && d <= Number(f);
+}
+
+function unique(a) {
+  return [...new Set(a.filter(Boolean))].sort((x,y) => String(x).localeCompare(String(y), 'es'));
+}
+
+function fmtDays(d) {
+  return d === null ? 'Continuo' : d;
+}
+
+function dueClass(d) {
+  if (d === null) return 'ok';
+  if (d < 0) return 'closed';
+  if (d <= 14) return 'danger';
+  if (d <= 30) return 'warn';
+  return 'ok';
+}
+
+function rowClass(d) {
+  if (d !== null && d < 0) return 'closedCall';
+  if (d !== null && d <= 14) return 'urgent';
+  if (d !== null && d <= 30) return 'soon';
+  return '';
+}
+
+function fmtDate(dateStr, label) {
+  if (!dateStr) return label || 'Recepción continua';
+  const d = new Date(dateStr + 'T00:00:00');
+  return d.toLocaleDateString('es-MX', { day:'2-digit', month:'short', year:'numeric' }).replace('.', '');
+}
+
+async function loadRemoteData() {
+  const weekKey = new Date().toISOString().slice(0,10);
+  DATA = EMBEDDED_DATA;
+
+  try {
+    const res = await fetch('./data/opportunities.json?week=' + weekKey, { cache: 'no-store' });
+    if (!res.ok) return;
+
+    const json = await res.json();
+    if (Array.isArray(json) && json.length) {
+      // Conserva premios y congresos IEEE embebidos cuando el archivo remoto aún no los incluya.
+      const remoteIds = new Set(json.map(r => r.id));
+      const protectedEmbedded = EMBEDDED_DATA.filter(r =>
+        (r.type === 'award' || r.ieee === true) && !remoteIds.has(r.id)
+      );
+      DATA = [...json, ...protectedEmbedded];
+    }
+  } catch(e) {
+    DATA = EMBEDDED_DATA;
+  }
+}
+
+function choose(type) {
+  MODE = type;
+
+  document.getElementById('dashboard').classList.remove('hidden');
+
+  document.querySelectorAll('.choice').forEach(c => {
+    c.classList.toggle('active', c.dataset.type === type);
+  });
+
+  const isJournalMode = type === 'journal';
+  document.getElementById('quartileFilter').disabled = !isJournalMode;
+  document.getElementById('quartileFilter').style.opacity = isJournalMode ? '1' : '.45';
+
+  const modeConfig = {
+    conference: {
+      title: 'Calls de congresos',
+      note: 'Incluye congresos educativos IEEE financiados y técnicamente copatrocinados, con fecha límite, sede, patrocinio e información de IEEE Xplore/proceedings.'
+    },
+    journal: {
+      title: 'Calls y recepción continua en revistas Scopus',
+      note: 'Fichas con fecha límite, revista, cuartil, costo, call, temas y enlace directo.'
+    },
+    award: {
+      title: 'Convocatorias internacionales a premios de educación',
+      note: 'Premios abiertos y ciclos recientes para preparar postulaciones, nominaciones y evidencias institucionales.'
+    }
+  };
+
+  document.getElementById('dashboardTitle').textContent = modeConfig[type].title;
+  document.getElementById('dashboardNote').textContent = modeConfig[type].note;
+  document.getElementById('deadlineFilter').value = type === 'award' ? 'all' : '180';
+
+  initFilters();
+  renderAll();
+
+  document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function initFilters() {
+  const subset = DATA.filter(r => !MODE || r.type === MODE);
+
+  const costLabels = [
+    ['free', 'Gratis / sin costo obligatorio'],
+    ['750', '≤ 750'],
+    ['751-1500', '751–1,500'],
+    ['1500plus', '> 1,500'],
+    ['unknown', 'No informado / varía']
+  ];
+
+  document.getElementById('costFilter').innerHTML =
+    '<option value="">Costo</option>' +
+    costLabels.map(([v,l]) => `<option value="${v}">${l}</option>`).join('');
+
+  document.getElementById('quartileFilter').innerHTML =
+    '<option value="">Cuartil</option>' +
+    ['Q1','Q2','Q3','Q4'].map(q => `<option value="${q}">${q}</option>`).join('');
+
+  const themes = unique(subset.flatMap(r => r.topics || []));
+  document.getElementById('themeFilter').innerHTML =
+    '<option value="">Tema</option>' +
+    themes.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+}
+
+function applyFilters() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const cost = document.getElementById('costFilter').value;
+  const quart = document.getElementById('quartileFilter').value;
+  const theme = document.getElementById('themeFilter').value;
+
+  filtered = DATA.map(r => ({ ...r, daysRemaining: daysTo(r.deadline) })).filter(r => {
+    if (MODE && r.type !== MODE) return false;
+    if (!withinWindow(r)) return false;
+
+    const hay = [
+      r.name, r.displayName, r.callTitle, r.indexing, r.sponsorship, r.cost, r.status, r.deadlineLabel, ...(r.topics || [])
+    ].join(' ').toLowerCase();
+
+    if (q && !hay.includes(q)) return false;
+    if (cost && r.costBucket !== cost) return false;
+    if (MODE === 'journal' && quart && r.quartile !== quart) return false;
+    if (theme && !(r.topics || []).includes(theme)) return false;
+
+    return true;
+  });
+
+  filtered.sort((a,b) => {
+    const av = a[sortKey];
+    const bv = b[sortKey];
+
+    if (sortKey === 'daysRemaining' || sortKey === 'costValue') {
+      return ((av ?? 999999) - (bv ?? 999999)) * sortDir;
+    }
+
+    return String(av ?? '').localeCompare(String(bv ?? ''), 'es') * sortDir;
+  });
+}
+
+function renderCards() {
+  const container = document.getElementById('cards');
+
+  if (!filtered.length) {
+    container.innerHTML = '<div class="emptyState">No hay convocatorias con los filtros actuales.</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(r => {
+    const d = r.daysRemaining;
+    const deadlineText = fmtDate(r.deadline, r.deadlineLabel);
+    const badgeText = d === null
+      ? 'Call continuo'
+      : d < 0
+        ? `Cerrada hace ${Math.abs(d)} días`
+        : `${d} días`;
+    const isJournal = r.type === 'journal';
+    const isAward = r.type === 'award';
+    const typeBadge = isJournal ? 'Revista Scopus' : isAward ? 'Premio internacional' : r.ieee ? 'Congreso IEEE' : 'Congreso';
+
+    const classificationBlock = isJournal
+      ? `<div class="infoItem"><span>📊</span><div><b>Cuartil:</b> <span class="pill ${String(r.quartile).toLowerCase()}">${esc(r.quartile)}</span></div></div>`
+      : isAward
+        ? `<div class="infoItem"><span>🏆</span><div><b>Reconocimiento:</b> ${esc(r.prize || 'Consultar convocatoria')}</div></div>`
+        : `<div class="infoItem"><span>🗂️</span><div><b>Indexación:</b> ${esc(r.indexing)}</div></div>`;
+
+    const conferenceExtra = r.type === 'conference'
+      ? `
+        <div class="infoItem"><span>📍</span><div><b>Sede:</b> ${esc(r.eventLocation)}</div></div>
+        <div class="infoItem"><span>🗓️</span><div><b>Evento:</b> ${esc(r.eventDates)}</div></div>
+        ${r.sponsorship ? `<div class="infoItem"><span>⚡</span><div><b>Patrocinio:</b> ${esc(r.sponsorship)}</div></div>` : ''}
+      `
+      : '';
+
+    const awardExtra = isAward
+      ? `
+        <div class="infoItem"><span>🌍</span><div><b>Ámbito:</b> ${esc(r.eventLocation)}</div></div>
+        <div class="infoItem"><span>👥</span><div><b>Elegibilidad:</b> ${esc(r.eligibility || 'Consultar convocatoria')}</div></div>
+        <div class="infoItem"><span>📝</span><div><b>Modalidad:</b> ${esc(r.nomination || 'Consultar convocatoria')}</div></div>
+      `
+      : '';
+
+    const title = (d === null && isJournal) ? (r.displayName || r.name) : r.callTitle;
+    const costLabel = isAward ? 'Costo de postulación' : 'Costo';
+    const entityButton = isJournal ? 'Ir a revista' : isAward ? 'Ir al premio' : 'Ir a congreso';
+    const callButton = isAward ? 'Ver convocatoria' : 'Ir al Call';
+
+    return `
+      <article class="callCard ${rowClass(d)}">
+        <div class="cardBadgeRow">
+          <span class="badge">${esc(typeBadge)}</span>
+          <span class="badge deadlineBadge ${dueClass(d)}">${esc(badgeText)}</span>
+        </div>
+
+        <h3 class="cardTitle">${esc(title)}</h3>
+
+        <p class="entity">
+          <a href="${esc(r.entityUrl)}" target="_blank" rel="noopener">${esc(r.displayName || r.name)}</a>
+        </p>
+
+        <div class="chips">
+          ${(r.topics || []).map(t => `<span class="chip">${esc(t)}</span>`).join('')}
+        </div>
+
+        <div class="infoList">
+          <div class="infoItem"><span>📅</span><div><b>Fecha límite:</b> ${esc(deadlineText)}</div></div>
+          ${classificationBlock}
+          <div class="infoItem"><span>💰</span><div><b>${costLabel}:</b> ${esc(r.cost)}</div></div>
+          ${conferenceExtra}
+          ${awardExtra}
+          <div class="infoItem"><span>✅</span><div><b>Estado:</b> ${esc(r.status)}</div></div>
+        </div>
+
+        <div class="cardFooter">
+          <a class="linkBtn entityBtn" href="${esc(r.entityUrl)}" target="_blank" rel="noopener">${entityButton}</a>
+          <a class="linkBtn" href="${esc(r.url)}" target="_blank" rel="noopener">${callButton}</a>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  document.getElementById('updated').textContent =
+    'Última carga: ' + new Date().toLocaleString('es-MX') + ' · Fichas visibles: ' + filtered.length;
+}
+
+function renderAll() {
+  if (!MODE) return;
+  applyFilters();
+  renderCards();
+}
+
+function resetFilters() {
+  document.getElementById('q').value = '';
+  document.getElementById('costFilter').value = '';
+  document.getElementById('quartileFilter').value = '';
+  document.getElementById('themeFilter').value = '';
+  document.getElementById('deadlineFilter').value = MODE === 'award' ? 'all' : '180';
+  renderAll();
+}
+
+function excelRows() {
+  return filtered.map(r => ({
+    Tipo: r.type === 'conference' ? 'Congreso' : r.type === 'award' ? 'Premio' : 'Revista',
+    Nombre: r.displayName || r.name,
+    Fecha_limite: r.deadline || 'Recepción continua',
+    Dias: r.daysRemaining === null ? 'Continuo' : r.daysRemaining < 0 ? `Cerrada hace ${Math.abs(r.daysRemaining)} días` : r.daysRemaining,
+    Cuartil: r.quartile,
+    Sede_o_ambito: r.eventLocation,
+    Fecha_evento: r.eventDates,
+    Costo: r.cost,
+    Convocatoria: (r.daysRemaining === null && r.type === 'journal') ? (r.displayName || r.name) : r.callTitle,
+    Temas: (r.topics || []).join('; '),
+    Indexacion_o_tipo: r.indexing,
+    Patrocinio_IEEE: r.sponsorship || '',
+    Premio_o_reconocimiento: r.prize || '',
+    Elegibilidad: r.eligibility || '',
+    Modalidad_de_postulacion: r.nomination || '',
+    Estado: r.status,
+    Enlace_convocatoria: r.url,
+    Enlace_entidad: r.entityUrl
+  }));
+}
+
+function downloadExcel() {
+  const rows = excelRows();
+
+  if (!rows.length) {
+    alert('No hay registros para descargar.');
+    return;
+  }
+
+  if (window.XLSX) {
+    const ws = XLSX.utils.json_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    const sheetNames = { conference: 'Congresos', journal: 'Revistas', award: 'Premios' };
+    XLSX.utils.book_append_sheet(wb, ws, sheetNames[MODE] || 'Convocatorias');
+    XLSX.writeFile(wb, `convocatorias_${MODE}_educacion.xlsx`);
+  } else {
+    const csv = [Object.keys(rows[0] || {}).join(',')].concat(
+      rows.map(o => Object.values(o).map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(','))
+    ).join('\n');
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `convocatorias_${MODE}_educacion.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+}
+
+applySavedTheme();
+
+loadRemoteData().then(() => {
+  initFilters();
+});
+
+document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+document.querySelectorAll('.choice').forEach(c => {
+  c.addEventListener('click', () => choose(c.dataset.type));
+});
+
+['q','costFilter','quartileFilter','themeFilter','deadlineFilter'].forEach(id => {
+  document.getElementById(id).addEventListener('input', renderAll);
+  document.getElementById(id).addEventListener('change', renderAll);
+});
+
+document.getElementById('resetFilters').addEventListener('click', resetFilters);
+document.getElementById('downloadExcel').addEventListener('click', downloadExcel);
+</script>
+</body>
+</html>
